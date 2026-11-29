@@ -121,7 +121,8 @@ fun HomeScreen() {
     var result by remember { mutableStateOf<String?>(null) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
         Cap("👋 Çevir Bak 2", C.Green, Modifier.padding(top = 18.dp))
-        Text("Merhaba", fontFamily = InterDisplay, fontWeight = FontWeight.Bold, fontSize = 32.sp)
+        val who = kasa.sdk.rememberUserName()
+        Text(who?.let { "Merhaba, $it" } ?: "Merhaba", fontFamily = InterDisplay, fontWeight = FontWeight.Bold, fontSize = 32.sp)
         Spacer(Modifier.height(14.dp))
         // dil çifti: tek dokunuşla yer değiştirir
         var langPick by remember { mutableStateOf<String?>(null) }

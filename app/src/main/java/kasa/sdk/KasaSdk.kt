@@ -88,6 +88,17 @@ object KasaSdk {
     data class Theme(val mode: String, val accent: Long)
     fun theme(c: Context): Theme? = call(c, "theme")?.takeIf { it.getBoolean("on") }?.let { Theme(it.getString("mode") ?: "system", it.getLong("accent")) }
 
+    /** Kasa'da girilen kullanıcı adı. Kasa yoksa ya da ad boşsa null. */
+    fun userName(c: Context): String? = call(c, "profile")?.getString("name")?.trim()?.takeIf { it.isNotEmpty() }
+
+    /** Kasa'nın bildiği son sürüm. Kasa kuruluyken uygulamalar GitHub'a gitmez; istek sınırı tek yerden harcanır.
+     *  null = Kasa yok (ya da eski) → uygulama GitHub'a kendisi sorar. */
+    class Latest(val known: Boolean, val version: String, val notes: String, val url: String, val size: Long)
+    fun latest(c: Context): Latest? = call(c, "latest")?.let {
+        Latest(it.getBoolean("known"), it.getString("version") ?: "", it.getString("notes") ?: "", it.getString("url") ?: "", it.getLong("size"))
+    }
+    fun appContext(): Context? = app
+
     /** Ortak kilit (Kasa Kimlik) açık mı? Açıksa uygulama kendi kilidi yerine [kimlikIntent] ile Kasa'ya sorar. */
     fun sharedLock(c: Context): Boolean = call(c, "lock")?.getBoolean("on") == true
     fun kimlikIntent(): Intent = Intent(ACTION_KIMLIK).setPackage(KASA)
