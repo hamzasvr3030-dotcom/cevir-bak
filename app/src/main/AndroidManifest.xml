@@ -62,6 +62,7 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".ConversationActivity" android:exported="false" android:screenOrientation="portrait" android:label="Çevir Bak · Konuşma" />
         <activity android:name=".CameraActivity" android:exported="false" android:screenOrientation="portrait" />
 
         <service android:name=".OverlayService" android:exported="false" android:foregroundServiceType="mediaProjection" />

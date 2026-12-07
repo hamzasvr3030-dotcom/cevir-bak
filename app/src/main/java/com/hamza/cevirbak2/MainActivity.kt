@@ -1,3 +1,4 @@
+@file:OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class, androidx.compose.material3.ExperimentalMaterial3Api::class)
 package com.hamza.cevirbak2
 
 import android.app.AppOpsManager
@@ -17,6 +18,8 @@ import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -144,6 +147,7 @@ fun HomeScreen() {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Source(Icons.Rounded.PhotoCamera, "Kamera", Modifier.weight(1f)) { ctx.startActivity(Intent(ctx, CameraActivity::class.java)) }
             Source(Icons.Rounded.Image, "Görsel", Modifier.weight(1f)) { ctx.startActivity(Intent(ctx, ImageActivity::class.java)) }
+            Source(Icons.Rounded.RecordVoiceOver, "Konuşma", Modifier.weight(1f)) { ctx.startActivity(Intent(ctx, ConversationActivity::class.java)) }
             Source(Icons.Rounded.ContentPaste, "Pano", Modifier.weight(1f)) {
                 val t = ctx.getSystemService(android.content.ClipboardManager::class.java).primaryClip?.getItemAt(0)?.coerceToText(ctx)?.toString()
                 if (t.isNullOrBlank()) Toast.makeText(ctx, "Panoda metin yok", Toast.LENGTH_SHORT).show() else result = t
@@ -183,8 +187,8 @@ fun Source(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String,
 }
 
 @Composable
-fun HistoryRow(t: Tr, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(RoundedCornerShape(16.dp)).background(C.Surface).clickable(onClick = onClick).padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+fun HistoryRow(t: Tr, onLong: (() -> Unit)? = null, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(RoundedCornerShape(16.dp)).background(C.Surface).combinedClickable(onLongClick = onLong, onClick = onClick).padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(t.from.uppercase().take(2), color = C.Green, fontWeight = FontWeight.Bold, fontSize = 12.sp, modifier = Modifier.width(30.dp))
         Column(Modifier.weight(1f)) {
             Text(t.src.replace('\n', ' '), color = C.Muted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -227,21 +231,52 @@ fun Permissions() {
 // ============================ Geçmiş ============================
 @Composable
 fun HistoryScreen() {
+    val ctx = LocalContext.current
     var q by remember { mutableStateOf("") }
     var favs by remember { mutableStateOf(false) }
+    var mode by remember { mutableStateOf<String?>(null) }
     var open by remember { mutableStateOf<Tr?>(null) }
-    val list = Store.data.history.filter { (!favs || it.fav) && (q.isBlank() || it.src.contains(q, true) || it.dst.contains(q, true) || it.appLabel.contains(q, true)) }
+    var act by remember { mutableStateOf<Tr?>(null) }
+    var clearAsk by remember { mutableStateOf(false) }
+    val modes = remember(Store.data.history.size) { Store.data.history.map { it.mode }.distinct().take(8) }
+    val list = Store.data.history.filter { (!favs || it.fav) && (mode == null || it.mode == mode) && (q.isBlank() || it.src.contains(q, true) || it.dst.contains(q, true) || it.appLabel.contains(q, true)) }
+    fun share(text: String) = ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "Paylaş"))
     LazyColumn(contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp)) {
         item {
             Text("Geçmiş", fontFamily = InterDisplay, fontWeight = FontWeight.Bold, fontSize = 28.sp)
             OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(vertical = 10.dp), placeholder = { Text("Çevirilerde ara") }, leadingIcon = { Icon(Icons.Rounded.Search, null) }, singleLine = true, shape = RoundedCornerShape(18.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { Pill("Tümü", !favs) { favs = false }; Pill("Favoriler", favs) { favs = true } }
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
+                Pill("Tümü", !favs && mode == null) { favs = false; mode = null }; Pill("★ Favoriler", favs) { favs = !favs }
+                if (modes.size > 1) modes.forEach { m -> Pill(m.replaceFirstChar { it.titlecase() }, mode == m) { mode = if (mode == m) null else m } }
+            }
+            if (list.isNotEmpty()) Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                TextButton(onClick = { share(list.take(300).joinToString("\n\n") { "${it.src}\n→ ${it.dst}" }) }) { Icon(Icons.Rounded.IosShare, null); Text(" Listeyi paylaş") }
+                TextButton(onClick = { clearAsk = true }) { Icon(Icons.Rounded.DeleteSweep, null, tint = C.Muted); Text(" Temizle", color = C.Muted) }
+            }
+            Text("Uzun bas: kopyala, paylaş, seslendir, sil", color = C.Muted, fontSize = 11.sp)
             Spacer(Modifier.height(8.dp))
             if (list.isEmpty()) Text(if (Store.data.history.isEmpty()) "Henüz çeviri yok. Baloncuğu aç ve ekranda bir yere dokun." else "Eşleşen çeviri yok.", color = C.Muted, modifier = Modifier.padding(vertical = 30.dp))
         }
-        items(list, key = { it.id }) { t -> HistoryRow(t) { open = t } }
+        items(list, key = { it.id }) { t -> HistoryRow(t, onLong = { act = t }) { open = t } }
     }
     open?.let { t -> ResultSheet(t.src, t.appLabel) { open = null } }
+    act?.let { t ->
+        AlertDialog(onDismissRequest = { act = null }, title = { Text(t.dst.take(80), maxLines = 3) }, text = {
+            Column {
+                listOf(
+                    Triple(Icons.Rounded.ContentCopy, "Çeviriyi kopyala") { ctx.getSystemService(android.content.ClipboardManager::class.java).setPrimaryClip(android.content.ClipData.newPlainText("çeviri", t.dst)); Toast.makeText(ctx, "Kopyalandı", Toast.LENGTH_SHORT).show() },
+                    Triple(Icons.Rounded.IosShare, "Paylaş") { share("${t.src}\n→ ${t.dst}") },
+                    Triple(Icons.AutoMirrored.Rounded.VolumeUp, "Seslendir") { Speak.say(ctx, t.dst, t.to) },
+                    Triple(if (t.fav) Icons.Rounded.StarBorder else Icons.Rounded.Star, if (t.fav) "Favoriden çıkar" else "Favorilere ekle") { Store.toggleFav(t.id) },
+                    Triple(Icons.Rounded.Delete, "Sil") { Store.deleteTr(t.id) },
+                ).forEach { (ic, l, f) ->
+                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { f(); act = null }.padding(12.dp), verticalAlignment = Alignment.CenterVertically) { Icon(ic, null, tint = C.Green); Text("  $l") }
+                }
+            }
+        }, confirmButton = { TextButton(onClick = { act = null }) { Text("Kapat") } })
+    }
+    if (clearAsk) AlertDialog(onDismissRequest = { clearAsk = false }, title = { Text("Geçmişi temizle") }, text = { Text("Favoriler dışındaki bütün çeviriler silinir.") },
+        confirmButton = { TextButton(onClick = { Store.clearHistory(); clearAsk = false }) { Text("Temizle", color = C.Red) } }, dismissButton = { TextButton(onClick = { clearAsk = false }) { Text("Vazgeç") } })
 }
 
 // ============================ Kelime defteri ============================

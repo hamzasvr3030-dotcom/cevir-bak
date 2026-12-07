@@ -134,6 +134,8 @@ object Store {
     fun import(b: ByteArray) { val d = J.decodeFromString<Data>(String(b)); update { d } }
 
     fun addHistory(t: Tr) = update { d -> d.copy(history = (listOf(t) + d.history.filter { !(it.src == t.src && it.to == t.to && !it.fav) }).take(1000)) }
+    fun deleteTr(id: Long) = update { d -> d.copy(history = d.history.filter { it.id != id }) }
+    fun clearHistory() = update { d -> d.copy(history = d.history.filter { it.fav }) }
     fun toggleFav(id: Long) = update { d -> d.copy(history = d.history.map { if (it.id == id) it.copy(fav = !it.fav) else it }) }
 
     fun addWord(w: Word): Boolean {
