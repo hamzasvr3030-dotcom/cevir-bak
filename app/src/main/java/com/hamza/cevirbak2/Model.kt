@@ -20,7 +20,7 @@ class App : Application() {
         super.onCreate()
         Store.init(this)
         KasaSdk.init(this, backup = { out -> out.write(Store.export()) }, restore = { inp -> Store.import(inp.readBytes()) })
-        Notif.channels(this)
+        Dersler.init(this); Yapay.init(); Notif.channels(this); Hatirlat.kur(this)
     }
 }
 
@@ -79,7 +79,15 @@ enum class Engine(val label: String, val privacy: String) {
     val reduceMotion: Boolean = false,
     val shareWords: Boolean = true,
     val dailyGoal: Int = 12,
+    // 3.0
+    val seviye: String = "B1",
+    val otoKelime: Boolean = true,
+    val hatirlat: Boolean = false,
+    val hatirlatSaat: Int = 19,
 )
+
+/** Çöp kutusu: 30 gün bekler. */
+@Serializable data class Cop(val at: Long, val kelime: Word? = null, val ceviri: Tr? = null) { val id get() = kelime?.id ?: ceviri?.id ?: at }
 
 @Serializable data class Data(
     val settings: Settings = Settings(),
@@ -88,6 +96,9 @@ enum class Engine(val label: String, val privacy: String) {
     val profiles: List<Profile> = DEFAULT_PROFILES,
     val regions: Map<String, Box> = emptyMap(),
     val quizDays: List<String> = emptyList(),
+    val cop: List<Cop> = emptyList(),
+    val sahne: Map<String, Int> = emptyMap(),     // sahne → en iyi ortalama telaffuz
+    val otoGun: Map<String, Int> = emptyMap(),    // gün → otomatik eklenen kelime sayısı
     val lastBubbleY: Int = 400, val lastBubbleRight: Boolean = true,
 )
 
@@ -122,6 +133,7 @@ object Store {
         if (::file.isInitialized) return
         ctx = c.applicationContext; file = File(ctx.filesDir, "cevirbak.json")
         data = runCatching { J.decodeFromString<Data>(file.readText()) }.getOrDefault(Data())
+        val sinir = now() - 30 * 86_400_000L; if (data.cop.any { it.at < sinir }) update { d -> d.copy(cop = d.cop.filter { it.at >= sinir }) }
     }
 
     @Synchronized fun update(f: (Data) -> Data) {
@@ -133,9 +145,23 @@ object Store {
     fun export(): ByteArray = J.encodeToString(Data.serializer(), data).toByteArray()
     fun import(b: ByteArray) { val d = J.decodeFromString<Data>(String(b)); update { d } }
 
-    fun addHistory(t: Tr) = update { d -> d.copy(history = (listOf(t) + d.history.filter { !(it.src == t.src && it.to == t.to && !it.fav) }).take(1000)) }
-    fun deleteTr(id: Long) = update { d -> d.copy(history = d.history.filter { it.id != id }) }
-    fun clearHistory() = update { d -> d.copy(history = d.history.filter { it.fav }) }
+    fun addHistory(t: Tr) {
+        update { d -> d.copy(history = (listOf(t) + d.history.filter { !(it.src == t.src && it.to == t.to && !it.fav) }).take(1000)) }
+        if (s.otoKelime && t.from == "en" && t.to == "tr") otomatik(t)
+    }
+    /** Çevrilen İngilizce metindeki teknik kelimeler deftere girer; günde en çok 3. */
+    private fun otomatik(t: Tr) { val g = today(); var n = data.otoGun[g] ?: 0; val var_ = data.words.map { it.word.lowercase() }.toSet() + data.cop.mapNotNull { it.kelime?.word?.lowercase() }
+        Dersler.adaylar(t.src, 40).mapNotNull { Dersler.bul(it) }.filter { it.en !in var_ }.forEach { m -> if (n < 3) { addWord(Dersler.kelime(m, n).copy(context = Dersler.cumlele(t.src).firstOrNull { c -> c.contains(m.en, true) }?.take(160) ?: m.ornek, source = t.appLabel.ifBlank { "Çevirdiğin metin" })); n++ } }
+        if (n != (data.otoGun[g] ?: 0)) update { it.copy(otoGun = mapOf(g to n)) } }
+
+    fun silKelime(ids: Set<Long>) { val x = data.words.filter { it.id in ids }; if (x.isEmpty()) return; update { d -> d.copy(words = d.words.filter { it.id !in ids }, cop = x.map { Cop(now(), kelime = it) } + d.cop) }; if (s.shareWords) x.forEach { SharedWords.delete(ctx, it.word) }; Bilgi.yenile(ctx) }
+    fun silTr(ids: Set<Long>) = update { d -> d.copy(history = d.history.filter { it.id !in ids }, cop = d.history.filter { it.id in ids }.map { Cop(now(), ceviri = it) } + d.cop) }
+    fun geriAl(ids: Set<Long>) { val x = data.cop.filter { it.id in ids }; update { d -> d.copy(cop = d.cop.filter { it.id !in ids }, words = x.mapNotNull { it.kelime }.filter { k -> d.words.none { it.word.equals(k.word, true) && it.lang == k.lang } } + d.words, history = (x.mapNotNull { it.ceviri } + d.history).sortedByDescending { it.at }) }; if (s.shareWords) x.mapNotNull { it.kelime }.forEach { SharedWords.insert(ctx, it) } }
+    fun kaliciSil(ids: Set<Long>) = update { d -> d.copy(cop = d.cop.filter { it.id !in ids }) }
+    fun gunIsle() { update { d -> d.copy(quizDays = (d.quizDays + today()).distinct().takeLast(400)) }; Bilgi.yenile(ctx) }
+
+    fun deleteTr(id: Long) = silTr(setOf(id))
+    fun clearHistory() = silTr(data.history.filter { !it.fav }.map { it.id }.toSet())
     fun toggleFav(id: Long) = update { d -> d.copy(history = d.history.map { if (it.id == id) it.copy(fav = !it.fav) else it }) }
 
     fun addWord(w: Word): Boolean {
@@ -191,6 +217,8 @@ object Fsrs {
 /** Uygulama içi durum (Compose). */
 object Ui {
     var tab by mutableStateOf(0)
+    /** Açık alt sayfa: teknik, defter, gecmis, ceviri, ayar, ayrinti, cop, seviye. */
+    var alt by mutableStateOf<String?>(null)
     var msg by mutableStateOf<String?>(null)
     var running by mutableStateOf(false)
     var accent by mutableStateOf<Long?>(null)

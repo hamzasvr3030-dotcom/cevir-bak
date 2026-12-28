@@ -156,9 +156,9 @@ class OverlayService : LifecycleService(), SavedStateRegistryOwner {
         val stop = PendingIntent.getService(this, 2, Intent(this, OverlayService::class.java).setAction(ACTION_STOP), PendingIntent.FLAG_IMMUTABLE)
         val full = PendingIntent.getService(this, 3, Intent(this, OverlayService::class.java).setAction(ACTION_FULL), PendingIntent.FLAG_IMMUTABLE)
         val open = PendingIntent.getActivity(this, 4, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE)
-        return NotificationCompat.Builder(this, Notif.RUN).setSmallIcon(R.drawable.ic_notif).setContentTitle("Çevir Bak hazır")
+        return NotificationCompat.Builder(this, Notif.RUN).setSmallIcon(R.drawable.ic_notif).setContentTitle("Dilmaç hazır")
             .setContentText("Baloncuğa dokun · ${langName(Store.s.from)} → ${langName(Store.s.to)}").setOngoing(true).setSilent(true).setContentIntent(open)
-            .addAction(0, "Tüm ekran", full).addAction(0, "Durdur", stop).setColor(0xFF4ADE80.toInt()).build()
+            .addAction(0, "Tüm ekran", full).addAction(0, "Durdur", stop).setColor(0xFF5B2EE5.toInt()).build()
     }
 
     // ============================ Ekran alma ============================

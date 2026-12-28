@@ -247,7 +247,7 @@ object Speak {
 }
 
 // ============================ Ortak kelime listesi (Nüsha sağlayıcısı) ============================
-/** Nüsha, Kadraj ve Çevir Bak aynı kelime listesini paylaşır: content://com.nusha.okuyucu.words (cihaz içi). */
+/** Nüsha, Kadraj ve Dilmaç aynı kelime listesini paylaşır: content://com.nusha.okuyucu.words (cihaz içi). */
 object SharedWords {
     private val URI = Uri.parse("content://com.nusha.okuyucu.words")
     data class W(val word: String, val meaning: String, val source: String, val at: Long)
@@ -265,7 +265,7 @@ object SharedWords {
         } ?: emptyList()
     }.getOrDefault(emptyList())
     fun delete(ctx: Context, word: String) { runCatching { ctx.contentResolver.delete(URI, word, null) } }
-    fun sourceName(s: String) = when (s) { "nusha" -> "Nüsha"; "kadraj", "com.perde.oynatici" -> "Kadraj"; "cevirbak", "com.hamza.cevirbak2" -> "Çevir Bak"; else -> s }
+    fun sourceName(s: String) = when (s) { "nusha" -> "Nüsha"; "kadraj", "com.perde.oynatici" -> "Kadraj"; "cevirbak", "com.hamza.cevirbak2" -> "Dilmaç"; else -> s }
 }
 
 /** Kısa zaman ifadesi: "bugün", "dün", "3 gün". */

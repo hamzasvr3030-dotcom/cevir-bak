@@ -1,1 +1,7 @@
-- Yeni logo
+- Çevir Bak artık Dilmaç: yeni ad, yeni arayüz, açılış animasyonu
+- Mercek: metnin üstünde gezdir, Türkçesi içinde görünsün; kelimeye dokun, deftere girsin
+- Teknik İngilizce: 142 makine mühendisliği terimi, okunuşu ve örneğiyle; 50 hareketli çizim
+- Konuş: altı sahne, telaffuz puanı ve ipucu; Gemini anahtarıyla serbest konuşma
+- Kelime tekrarı, seviye testi, günlük hatırlatma, üç widget
+- Defterde ve geçmişte çoklu seçim; silinenler 30 gün çöp kutusunda
+- Ekran çevirisi, kamera, görsel ve eski kelimelerin yerinde duruyor

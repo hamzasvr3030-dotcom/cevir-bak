@@ -34,4 +34,4 @@ jobs:
           mkdir -p eski && gh release download -p '*.apk' -D eski
           if [ "$(imza CevirBak.apk)" != "$(imza "$(ls eski/*.apk | head -1)")" ]; then echo "::error::İmza eski sürümle aynı değil, yayınlanmadı."; exit 1; fi
           { cat SURUM.md; echo; echo "SHA-256: $(sha256sum CevirBak.apk | cut -d' ' -f1)"; } > notlar.md
-          gh release create "v$S" CevirBak.apk --target "$GITHUB_SHA" --title "Çevir Bak $S" --notes-file notlar.md
+          gh release create "v$S" CevirBak.apk --target "$GITHUB_SHA" --title "Dilmaç $S" --notes-file notlar.md

@@ -56,13 +56,13 @@ class MainActivity : FragmentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge(SystemBarStyle.dark(android.graphics.Color.TRANSPARENT), SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
+        enableEdgeToEdge(SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT), SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
         Store.init(this)
-        locked = Store.s.lock
+        locked = Store.s.lock; al(intent)
         setContent {
             CbTheme {
                 Box(Modifier.fillMaxSize().background(C.Bg)) {
-                    if (locked) LockScreen { authenticate() } else Shell()
+                    if (locked) LockScreen { authenticate() } else Kok()
                     var upd by remember { mutableStateOf<Updater.Rel?>(null) }
                     LaunchedEffect(Unit) {
                         val p = getSharedPreferences("upd", MODE_PRIVATE)
@@ -77,6 +77,13 @@ class MainActivity : FragmentActivity() {
         if (locked) authenticate()
     }
 
+    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); setIntent(intent); al(intent) }
+    private fun al(i: Intent?) { when (i?.action) {
+        "DINLE" -> { val m = Dersler.gunun(); Speak.say(this, m.en, "en"); Ui.tab = 0; Ui.alt = null }
+        "KELIME" -> { Ui.tab = 2; Ui.alt = null }
+        "MERCEK" -> { Ui.tab = 1; Ui.alt = null; if (!OverlayService.running) startBubble(this) }
+    }; i?.action = null }
+
     override fun onResume() { super.onResume(); Ui.msg = (Ui.msg ?: "") ; perms++ }
 
     fun authenticate() {
@@ -85,7 +92,7 @@ class MainActivity : FragmentActivity() {
         if (BiometricManager.from(this).canAuthenticate(auth) != BiometricManager.BIOMETRIC_SUCCESS) { locked = false; return }
         runCatching { BiometricPrompt(this, ContextCompat.getMainExecutor(this), object : BiometricPrompt.AuthenticationCallback() {
             override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) { locked = false }
-        }).authenticate(BiometricPrompt.PromptInfo.Builder().setTitle("Çevir Bak kilitli").setSubtitle("Geçmiş ve kelime defteri için kimliğini doğrula").setAllowedAuthenticators(auth).build()) }
+        }).authenticate(BiometricPrompt.PromptInfo.Builder().setTitle("Dilmaç kilitli").setSubtitle("Geçmiş ve kelime defteri için kimliğini doğrula").setAllowedAuthenticators(auth).build()) }
     }
 }
 
@@ -95,24 +102,8 @@ var perms by mutableIntStateOf(0)
 fun LockScreen(onUnlock: () -> Unit) {
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Icon(Icons.Rounded.Lock, null, tint = C.Green, modifier = Modifier.size(48.dp))
-        Text("Çevir Bak kilitli", fontWeight = FontWeight.Bold, fontSize = 20.sp, modifier = Modifier.padding(top = 12.dp))
+        Text("Dilmaç kilitli", fontWeight = FontWeight.Bold, fontSize = 20.sp, modifier = Modifier.padding(top = 12.dp))
         Button(onClick = onUnlock, Modifier.padding(top = 16.dp)) { Text("Kilidi aç") }
-    }
-}
-
-@Composable
-fun Shell() {
-    Scaffold(containerColor = C.Bg, bottomBar = {
-        NavigationBar(containerColor = C.Surface) {
-            listOf(Icons.Rounded.Home to "Ana", Icons.Rounded.History to "Geçmiş", Icons.Rounded.MenuBook to "Kelimeler", Icons.Rounded.Settings to "Ayarlar").forEachIndexed { i, (ic, l) ->
-                NavigationBarItem(Ui.tab == i, { Ui.tab = i }, { Icon(ic, l) }, label = { Text(l) },
-                    colors = NavigationBarItemDefaults.colors(selectedIconColor = C.OnAccent, indicatorColor = C.Green, selectedTextColor = C.Green, unselectedIconColor = C.Muted, unselectedTextColor = C.Muted))
-            }
-        }
-    }) { pad ->
-        Box(Modifier.padding(pad).statusBarsPadding()) {
-            when (Ui.tab) { 0 -> HomeScreen(); 1 -> HistoryScreen(); 2 -> WordsScreen(); else -> SettingsScreen() }
-        }
     }
 }
 
@@ -123,9 +114,8 @@ fun HomeScreen() {
     val s = Store.s
     var result by remember { mutableStateOf<String?>(null) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
-        Cap("👋 Çevir Bak 2", C.Green, Modifier.padding(top = 18.dp))
-        val who = kasa.sdk.rememberUserName()
-        Text(who?.let { "Merhaba, $it" } ?: "Merhaba", fontFamily = InterDisplay, fontWeight = FontWeight.Bold, fontSize = 32.sp)
+        
+        Text("Ekranda çevir", fontFamily = InterDisplay, fontWeight = FontWeight.Bold, fontSize = 32.sp)
         Spacer(Modifier.height(14.dp))
         // dil çifti: tek dokunuşla yer değiştirir
         var langPick by remember { mutableStateOf<String?>(null) }
@@ -228,184 +218,11 @@ fun Permissions() {
     }
 }
 
-// ============================ Geçmiş ============================
-@Composable
-fun HistoryScreen() {
-    val ctx = LocalContext.current
-    var q by remember { mutableStateOf("") }
-    var favs by remember { mutableStateOf(false) }
-    var mode by remember { mutableStateOf<String?>(null) }
-    var open by remember { mutableStateOf<Tr?>(null) }
-    var act by remember { mutableStateOf<Tr?>(null) }
-    var clearAsk by remember { mutableStateOf(false) }
-    val modes = remember(Store.data.history.size) { Store.data.history.map { it.mode }.distinct().take(8) }
-    val list = Store.data.history.filter { (!favs || it.fav) && (mode == null || it.mode == mode) && (q.isBlank() || it.src.contains(q, true) || it.dst.contains(q, true) || it.appLabel.contains(q, true)) }
-    fun share(text: String) = ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "Paylaş"))
-    LazyColumn(contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp)) {
-        item {
-            Text("Geçmiş", fontFamily = InterDisplay, fontWeight = FontWeight.Bold, fontSize = 28.sp)
-            OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(vertical = 10.dp), placeholder = { Text("Çevirilerde ara") }, leadingIcon = { Icon(Icons.Rounded.Search, null) }, singleLine = true, shape = RoundedCornerShape(18.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-                Pill("Tümü", !favs && mode == null) { favs = false; mode = null }; Pill("★ Favoriler", favs) { favs = !favs }
-                if (modes.size > 1) modes.forEach { m -> Pill(m.replaceFirstChar { it.titlecase() }, mode == m) { mode = if (mode == m) null else m } }
-            }
-            if (list.isNotEmpty()) Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(onClick = { share(list.take(300).joinToString("\n\n") { "${it.src}\n→ ${it.dst}" }) }) { Icon(Icons.Rounded.IosShare, null); Text(" Listeyi paylaş") }
-                TextButton(onClick = { clearAsk = true }) { Icon(Icons.Rounded.DeleteSweep, null, tint = C.Muted); Text(" Temizle", color = C.Muted) }
-            }
-            Text("Uzun bas: kopyala, paylaş, seslendir, sil", color = C.Muted, fontSize = 11.sp)
-            Spacer(Modifier.height(8.dp))
-            if (list.isEmpty()) Text(if (Store.data.history.isEmpty()) "Henüz çeviri yok. Baloncuğu aç ve ekranda bir yere dokun." else "Eşleşen çeviri yok.", color = C.Muted, modifier = Modifier.padding(vertical = 30.dp))
-        }
-        items(list, key = { it.id }) { t -> HistoryRow(t, onLong = { act = t }) { open = t } }
-    }
-    open?.let { t -> ResultSheet(t.src, t.appLabel) { open = null } }
-    act?.let { t ->
-        AlertDialog(onDismissRequest = { act = null }, title = { Text(t.dst.take(80), maxLines = 3) }, text = {
-            Column {
-                listOf(
-                    Triple(Icons.Rounded.ContentCopy, "Çeviriyi kopyala") { ctx.getSystemService(android.content.ClipboardManager::class.java).setPrimaryClip(android.content.ClipData.newPlainText("çeviri", t.dst)); Toast.makeText(ctx, "Kopyalandı", Toast.LENGTH_SHORT).show() },
-                    Triple(Icons.Rounded.IosShare, "Paylaş") { share("${t.src}\n→ ${t.dst}") },
-                    Triple(Icons.AutoMirrored.Rounded.VolumeUp, "Seslendir") { Speak.say(ctx, t.dst, t.to) },
-                    Triple(if (t.fav) Icons.Rounded.StarBorder else Icons.Rounded.Star, if (t.fav) "Favoriden çıkar" else "Favorilere ekle") { Store.toggleFav(t.id) },
-                    Triple(Icons.Rounded.Delete, "Sil") { Store.deleteTr(t.id) },
-                ).forEach { (ic, l, f) ->
-                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { f(); act = null }.padding(12.dp), verticalAlignment = Alignment.CenterVertically) { Icon(ic, null, tint = C.Green); Text("  $l") }
-                }
-            }
-        }, confirmButton = { TextButton(onClick = { act = null }) { Text("Kapat") } })
-    }
-    if (clearAsk) AlertDialog(onDismissRequest = { clearAsk = false }, title = { Text("Geçmişi temizle") }, text = { Text("Favoriler dışındaki bütün çeviriler silinir.") },
-        confirmButton = { TextButton(onClick = { Store.clearHistory(); clearAsk = false }) { Text("Temizle", color = C.Red) } }, dismissButton = { TextButton(onClick = { clearAsk = false }) { Text("Vazgeç") } })
-}
-
-// ============================ Kelime defteri ============================
-@Composable
-fun WordsScreen() {
-    val ctx = LocalContext.current
-    var filter by remember { mutableStateOf("all") }
-    var quiz by remember { mutableStateOf(false) }
-    var shared by remember { mutableStateOf<List<SharedWords.W>>(emptyList()) }
-    LaunchedEffect(Unit) { shared = SharedWords.list(ctx) }
-    val words = Store.data.words
-    val langs = words.map { it.lang }.distinct().take(4)
-    if (quiz) { QuizScreen { quiz = false }; return }
-    val list = when (filter) { "all" -> words; "fav" -> words.filter { it.level >= 4 }; "new" -> words.filter { it.reps == 0 }; else -> words.filter { it.lang == filter } }
-    val due = dueWords().size
-    LazyColumn(contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp)) {
-        item {
-            Cap("Kelime defteri", C.Green)
-            Text("${words.size} kelime", fontFamily = InterDisplay, fontWeight = FontWeight.Bold, fontSize = 30.sp)
-            Row(Modifier.padding(vertical = 10.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Pill("Tümü", filter == "all") { filter = "all" }; Pill("Yeni", filter == "new") { filter = "new" }; Pill("Öğrenilen", filter == "fav") { filter = "fav" }
-                langs.forEach { l -> Pill(l.uppercase(), filter == l, C.Teal) { filter = l } }
-            }
-            Panel(Modifier.fillMaxWidth(), accent = C.Green) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Cap("Günlük mini test", C.Green)
-                        Text("${minOf(due, Store.s.dailyGoal)} kelime · ${maxOf(1, minOf(due, Store.s.dailyGoal) / 4)} dk", fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
-                        Text("🔥 ${Store.streak()} günlük seri", color = C.Muted, fontSize = 13.sp)
-                    }
-                    Button(onClick = { if (due == 0) Toast.makeText(ctx, "Bugünlük tekrar yok 🎉", Toast.LENGTH_SHORT).show() else quiz = true }) { Text("Başla") }
-                }
-            }
-            Spacer(Modifier.height(10.dp))
-            if (words.isEmpty()) Text("Çeviri katmanında bir kelimeye dokunup \"Kelime defterine ekle\" de; burada nereden geldiğiyle birlikte birikir.", color = C.Muted, modifier = Modifier.padding(vertical = 20.dp))
-        }
-        items(list, key = { it.id }) { w ->
-            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(RoundedCornerShape(16.dp)).background(C.Surface).padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(w.word + if (w.ipa.isNotBlank()) " (${w.ipa})" else "", fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-                    Text(w.meaning, fontSize = 14.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    Text(listOf(w.source, ago(w.at)).filter { it.isNotBlank() }.joinToString(" · "), color = C.Muted, fontSize = 12.sp)
-                    if (w.context.isNotBlank()) Text("“${w.context}”", color = C.Muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                Column(horizontalAlignment = Alignment.End) {
-                    Levels(w.level)
-                    Row {
-                        IconButton(onClick = { Speak.say(ctx, w.word, w.lang) }, Modifier.size(34.dp)) { Icon(Icons.Rounded.VolumeUp, "Telaffuz", tint = C.Muted, modifier = Modifier.size(18.dp)) }
-                        IconButton(onClick = { Store.update { d -> d.copy(words = d.words.filter { it.id != w.id }) } }, Modifier.size(34.dp)) { Icon(Icons.Rounded.DeleteOutline, "Sil", tint = C.Muted, modifier = Modifier.size(18.dp)) }
-                    }
-                }
-            }
-        }
-        item {
-            Spacer(Modifier.height(16.dp))
-            Panel(Modifier.fillMaxWidth()) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Rounded.Hub, null, tint = C.Teal)
-                    Column(Modifier.padding(start = 12.dp)) { Text("Nüsha ve Kadraj ile ortak", fontWeight = FontWeight.SemiBold); Text("Üç uygulamada kaydedilen kelimeler tek listede", color = C.Muted, fontSize = 13.sp) }
-                }
-                if (!SharedWords.available(ctx)) Text("Ortak liste Nüsha 2.0 yüklüyken çalışır.", color = C.Muted, fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
-                val others = shared.filter { s -> words.none { it.word.equals(s.word, true) } }
-                others.take(30).forEach { s ->
-                    Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f)) { Text(s.word, fontWeight = FontWeight.Medium); Text(s.meaning.take(80), color = C.Muted, fontSize = 12.sp) }
-                        Text(SharedWords.sourceName(s.source) + " · " + ago(s.at), color = C.Muted, fontSize = 11.sp)
-                        IconButton(onClick = { Store.addWord(Word(now(), s.word, s.meaning, LangId.guess(s.word), "", SharedWords.sourceName(s.source))) }) { Icon(Icons.Rounded.Add, "Deftere al", tint = C.Green) }
-                    }
-                }
-            }
-        }
-    }
-}
-
 fun dueWords(): List<Word> {
     val t = now(); val ws = Store.data.words
     val review = ws.filter { it.reps > 0 && it.due <= t }.sortedBy { it.due }
     val fresh = ws.filter { it.reps == 0 }.sortedBy { it.at }
     return (review + fresh).take(maxOf(Store.s.dailyGoal, 1) * 2)
-}
-
-/** Günlük mini test: aralıklı tekrar (Nüsha ile aynı FSRS). */
-@Composable
-fun QuizScreen(onDone: () -> Unit) {
-    val ctx = LocalContext.current
-    val deck = remember { dueWords().take(Store.s.dailyGoal).toMutableStateList() }
-    var shown by remember { mutableStateOf(false) }
-    var done by remember { mutableIntStateOf(0) }
-    val total = remember { deck.size }
-    Column(Modifier.fillMaxSize().padding(20.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onDone) { Icon(Icons.Rounded.Close, "Kapat") }
-            LinearProgressIndicator(progress = { if (total == 0) 1f else done / total.toFloat() }, modifier = Modifier.weight(1f).padding(horizontal = 8.dp), color = C.Green)
-            Text("$done/$total", color = C.Muted)
-        }
-        val w = deck.firstOrNull()
-        if (w == null) {
-            LaunchedEffect(Unit) { Store.update { d -> d.copy(quizDays = (d.quizDays + Store.today()).distinct().takeLast(400)) } }
-            Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                Text("🎉", fontSize = 56.sp); Text("Bugünkü test bitti", fontWeight = FontWeight.Bold, fontSize = 22.sp)
-                Text("🔥 ${Store.streak()} günlük seri", color = C.Muted, modifier = Modifier.padding(top = 6.dp))
-                Button(onClick = onDone, Modifier.padding(top = 20.dp)) { Text("Tamam") }
-            }
-            return@Column
-        }
-        Spacer(Modifier.weight(1f))
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(C.Surface).border(1.dp, C.Line, RoundedCornerShape(28.dp)).clickable { shown = true }.padding(28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Cap(langName(w.lang) + " · " + w.source.ifBlank { "Çevir Bak" })
-            Text(w.word, fontFamily = InterDisplay, fontWeight = FontWeight.Bold, fontSize = 34.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 10.dp))
-            if (w.ipa.isNotBlank()) Text("/${w.ipa}/", color = C.Muted)
-            IconButton(onClick = { Speak.say(ctx, w.word, w.lang) }) { Icon(Icons.Rounded.VolumeUp, "Telaffuz", tint = C.Green) }
-            if (shown) {
-                HorizontalDivider(Modifier.padding(vertical = 14.dp), color = C.Line)
-                Text(w.meaning, fontSize = 20.sp, textAlign = TextAlign.Center)
-                if (w.context.isNotBlank()) Text("“${w.context}”", color = C.Muted, fontSize = 13.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp))
-            } else Text("Anlamını hatırla, sonra dokun", color = C.Muted, modifier = Modifier.padding(top = 16.dp))
-        }
-        Spacer(Modifier.weight(1f))
-        if (shown) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(1 to "Tekrar", 2 to "Zor", 3 to "İyi", 4 to "Kolay").forEach { (g, l) ->
-                Button(onClick = {
-                    val nw = Fsrs.review(w, g)
-                    Store.update { d -> d.copy(words = d.words.map { if (it.id == w.id) nw else it }) }
-                    deck.removeAt(0); if (g == 1) deck.add(nw); else done++
-                    shown = false
-                }, Modifier.weight(1f).height(52.dp), colors = ButtonDefaults.buttonColors(containerColor = when (g) { 1 -> C.Red; 2 -> C.Amber; 3 -> C.Teal; else -> C.Green }, contentColor = C.OnAccent), shape = RoundedCornerShape(16.dp)) { Text(l, fontWeight = FontWeight.Bold) }
-            }
-        } else Button(onClick = { shown = true }, Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) { Text("Göster", fontWeight = FontWeight.Bold) }
-    }
 }
 
 // ============================ Ayarlar ============================
@@ -421,8 +238,7 @@ fun SettingsScreen() {
     var upd by remember { mutableStateOf<String?>(null) }
     var rel by remember { mutableStateOf<Updater.Rel?>(null) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 30.dp)) {
-        Cap("Ayarlar", C.Green, Modifier.padding(top = 18.dp))
-        Text("Profiller", fontFamily = InterDisplay, fontWeight = FontWeight.Bold, fontSize = 28.sp)
+        Text("Ayrıntılar", fontFamily = InterDisplay, fontWeight = FontWeight.Bold, fontSize = 28.sp)
         Row(Modifier.padding(top = 10.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Cap("Uygulamaya göre", modifier = Modifier.weight(1f)); Text("Ekle", color = C.Green, modifier = Modifier.clickable { addProfile = true })
         }
@@ -485,7 +301,7 @@ fun SettingsScreen() {
                 scope.launch { val r = Updater.check(); upd = when { r == null -> Updater.lastError ?: "Denetlenemedi"; Updater.newer(r.version, Updater.current(ctx)) -> { rel = r; "Yeni sürüm: ${r.version}" }; else -> "En güncel sürümü kullanıyorsun" } }
             }
             Row2(Icons.Rounded.Shield, "Kasa", if (kasa.sdk.KasaSdk.kasaInstalled(ctx)) "Şifreli yedek ve çökme raporu Kasa üzerinden" else "Kasa yüklü değil", C.Teal)
-            Row2(Icons.Rounded.Info, "Çevir Bak 2", "Yeni paket (com.hamza.cevirbak2). Eski 1.5 Kasa'da yedekli kalır.", C.Muted)
+            Row2(Icons.Rounded.Info, "Dilmaç", "Çevir Bak'ın yeni adı. Geçmişin ve kelimelerin yerinde duruyor.", C.Muted)
         }
     }
     rel?.let { UpdateDialog(it) { rel = null } }

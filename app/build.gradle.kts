@@ -12,8 +12,8 @@ android {
         applicationId = "com.hamza.cevirbak2"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "2.1.1"
+        versionCode = 5
+        versionName = "3.0.0"
     }
 
     buildTypes {
@@ -73,4 +73,5 @@ dependencies {
     implementation("androidx.camera:camera-mlkit-vision:1.4.2")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
 }

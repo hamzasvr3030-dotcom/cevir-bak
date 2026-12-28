@@ -1,0 +1,30 @@
+# Atölyede arıza|Usta
+What is wrong with the machine?|Makinenin nesi var?|The bearing is too hot.|Rulman çok ısınmış.
+How long has it been running?|Ne kadar süredir çalışıyor?|It has been running for three hours.|Üç saattir çalışıyor.
+Did you check the oil?|Yağı kontrol ettin mi?|Yes, the oil level is very low.|Evet, yağ seviyesi çok düşük.
+What should we do now?|Şimdi ne yapmalıyız?|We should stop the machine and add oil.|Makineyi durdurup yağ eklemeliyiz.
+# İş görüşmesi|Yönetici
+Can you tell me about yourself?|Bana kendinden bahseder misin?|I am a third year mechanical engineering student.|Üçüncü sınıf makine mühendisliği öğrencisiyim.
+What are you good at?|Hangi konularda iyisin?|I am good at technical drawing and problem solving.|Teknik resimde ve problem çözmede iyiyim.
+Why do you want this job?|Bu işi neden istiyorsun?|I want to learn how things are made.|Bir şeylerin nasıl üretildiğini öğrenmek istiyorum.
+When can you start?|Ne zaman başlayabilirsin?|I can start next Monday.|Önümüzdeki pazartesi başlayabilirim.
+# Kantinde|Kantinci
+What would you like?|Ne istersin?|I would like a tea, please.|Bir çay istiyorum, lütfen.
+Would you like something to eat?|Yiyecek bir şey ister misin?|Yes, a cheese sandwich, please.|Evet, bir peynirli sandviç lütfen.
+For here or to go?|Burada mı, paket mi?|For here, thank you.|Burada, teşekkürler.
+Do you want to pay by card?|Kartla mı ödeyeceksin?|No, I will pay in cash.|Hayır, nakit ödeyeceğim.
+# Hocayla konuşma|Hoca
+How can I help you?|Nasıl yardımcı olabilirim?|I did not understand the last question.|Son soruyu anlamadım.
+Which part was difficult?|Hangi kısmı zordu?|I do not know how to find the reaction forces.|Tepki kuvvetlerini nasıl bulacağımı bilmiyorum.
+Did you draw the free body diagram?|Serbest cisim diyagramını çizdin mi?|Yes, but I forgot the moment.|Evet ama momenti unutmuşum.
+Do you want to try again?|Tekrar denemek ister misin?|Yes, let me try once more.|Evet, bir kez daha deneyeyim.
+# Yol tarifi|Yolcu
+Excuse me, where is the library?|Affedersiniz, kütüphane nerede?|Go straight and turn left at the corner.|Düz git ve köşeden sola dön.
+Is it far from here?|Buradan uzak mı?|No, it is a five minute walk.|Hayır, yürüyerek beş dakika.
+Can I take a bus?|Otobüse binebilir miyim?|Yes, the bus stop is across the street.|Evet, durak caddenin karşısında.
+Thank you for your help.|Yardımın için teşekkürler.|You are welcome, have a nice day.|Rica ederim, iyi günler.
+# Robot ekibi|Ekip arkadaşı
+Why is the arm not moving?|Kol neden hareket etmiyor?|I think the wire is loose.|Sanırım kablo gevşek.
+Can you check the voltage?|Gerilimi kontrol edebilir misin?|The battery gives only nine volts.|Pil yalnızca dokuz volt veriyor.
+Is that enough for the motors?|Motorlar için yeterli mi?|No, the motors need twelve volts.|Hayır, motorlar on iki volt ister.
+Do we have another battery?|Başka pilimiz var mı?|Yes, I will charge it tonight.|Evet, bu gece şarj edeceğim.

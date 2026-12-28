@@ -1,0 +1,148 @@
+# Makine parçaları
+shaft|mil|şaft|The shaft turns at 1500 rpm.|Mil dakikada 1500 devir döner.
+bearing|rulman, yatak|beh-ring|A bearing supports a rotating shaft.|Rulman dönen mili taşır.
+gear|dişli|giır|The small gear drives the large one.|Küçük dişli büyüğü çevirir.
+spring|yay|spring|The spring stores energy.|Yay enerji depolar.
+pump|pompa|pamp|The pump moves water to the tank.|Pompa suyu depoya taşır.
+valve|vana, supap|velv|Close the valve before you start.|Başlamadan önce vanayı kapat.
+bolt|cıvata|bolt|Tighten the bolt with a wrench.|Cıvatayı anahtarla sık.
+nut|somun|nat|The nut is loose.|Somun gevşek.
+screw|vida|skru|Use a longer screw here.|Burada daha uzun bir vida kullan.
+washer|pul, rondela|voşır|Put a washer under the nut.|Somunun altına pul koy.
+belt|kayış|belt|The belt slips under heavy load.|Kayış ağır yükte kayar.
+pulley|kasnak|puli|The belt runs over the pulley.|Kayış kasnağın üstünden geçer.
+chain|zincir|çeyn|The chain needs oil.|Zincirin yağa ihtiyacı var.
+piston|piston|pistın|The piston moves up and down.|Piston yukarı aşağı hareket eder.
+cylinder|silindir|silındır|The engine has four cylinders.|Motorun dört silindiri var.
+crankshaft|krank mili|krenk-şaft|The crankshaft changes motion into rotation.|Krank mili hareketi dönmeye çevirir.
+camshaft|kam mili|kem-şaft|The camshaft opens the valves.|Kam mili supapları açar.
+flywheel|volan|flay-viıl|The flywheel keeps the speed steady.|Volan hızı sabit tutar.
+coupling|kaplin|kapling|The coupling joins two shafts.|Kaplin iki mili birleştirir.
+clutch|kavrama|klaç|Press the clutch to change gear.|Vites değiştirmek için debriyaja bas.
+brake|fren|breyk|The brake stops the wheel.|Fren tekerleği durdurur.
+key|kama|ki|The key locks the gear to the shaft.|Kama dişliyi mile kilitler.
+seal|conta, keçe|siıl|The seal stops oil from leaking.|Keçe yağın sızmasını önler.
+gasket|conta|geskit|Replace the old gasket.|Eski contayı değiştir.
+rivet|perçin|rivit|The plates are joined with rivets.|Levhalar perçinle birleştirilmiş.
+housing|gövde, yatak|hauzing|The housing protects the gears.|Gövde dişlileri korur.
+lever|kol, kaldıraç|levır|Pull the lever slowly.|Kolu yavaşça çek.
+wheel|tekerlek, çark|viıl|The wheel turns freely.|Tekerlek serbestçe döner.
+engine|motor|encin|The engine is running.|Motor çalışıyor.
+gearbox|dişli kutusu|giır-boks|The gearbox reduces the speed.|Dişli kutusu hızı düşürür.
+# İmalat
+weld|kaynak, kaynak yapmak|veld|Weld the two plates together.|İki levhayı birbirine kaynakla.
+lathe|torna|leyt|The lathe turns the workpiece.|Torna iş parçasını döndürür.
+milling|frezeleme|miling|Milling removes material with a rotating cutter.|Frezeleme, dönen takımla talaş kaldırır.
+drill|matkap, delmek|dril|Drill a hole in the plate.|Levhaya bir delik del.
+grind|taşlamak|graynd|Grind the surface until it is smooth.|Yüzeyi pürüzsüz olana kadar taşla.
+cast|dökmek, döküm|kast|The part is cast in sand.|Parça kum kalıba dökülür.
+forge|dövmek|forc|They forge the steel at high temperature.|Çeliği yüksek sıcaklıkta döverler.
+bend|bükmek|bend|Bend the sheet to ninety degrees.|Sacı doksan dereceye bük.
+cut|kesmek|kat|Cut the bar in half.|Çubuğu ikiye kes.
+mold|kalıp|mold|The plastic fills the mold.|Plastik kalıbı doldurur.
+tool|takım, alet|tuul|The tool is worn.|Takım aşınmış.
+chip|talaş|çip|Remove the chips from the table.|Tezgâhtan talaşları temizle.
+coolant|soğutma sıvısı|kuulınt|Coolant keeps the tool cold.|Soğutma sıvısı takımı soğuk tutar.
+tolerance|tolerans|tolırıns|The tolerance is very small.|Tolerans çok küçük.
+roughness|pürüzlülük|rafnıs|Measure the surface roughness.|Yüzey pürüzlülüğünü ölç.
+thread|diş (vida)|tred|The thread is damaged.|Diş hasar görmüş.
+workpiece|iş parçası|vörk-piys|Clamp the workpiece first.|Önce iş parçasını bağla.
+clamp|bağlamak, kelepçe|klemp|The clamp holds the part.|Kelepçe parçayı tutar.
+feed|ilerleme|fiıd|Reduce the feed rate.|İlerleme hızını azalt.
+caliper|kumpas|kelipır|Measure the diameter with a caliper.|Çapı kumpasla ölç.
+wrench|anahtar (somun)|renç|Give me the wrench, please.|Lütfen bana anahtarı ver.
+assembly|montaj|ısembli|The assembly takes ten minutes.|Montaj on dakika sürer.
+drawing|teknik resim, çizim|droving|Check the drawing before cutting.|Kesmeden önce teknik resmi kontrol et.
+coating|kaplama|kouting|The coating prevents rust.|Kaplama paslanmayı önler.
+# Mukavemet ve malzeme
+stress|gerilme|stres|Stress is force divided by area.|Gerilme, kuvvetin alana bölümüdür.
+strain|birim şekil değiştirme|streyn|Strain has no unit.|Birim şekil değiştirmenin birimi yoktur.
+load|yük|lod|The beam carries a heavy load.|Kiriş ağır bir yük taşır.
+force|kuvvet|fors|The force acts on the center.|Kuvvet merkeze etki eder.
+torque|tork, döndürme momenti|tork|The motor gives high torque.|Motor yüksek tork verir.
+beam|kiriş|biim|The beam bends under the load.|Kiriş yük altında eğilir.
+bending|eğilme|bending|Bending causes tension on one side.|Eğilme bir tarafta çekme oluşturur.
+tension|çekme|tenşın|The cable is in tension.|Halat çekmeye çalışır.
+compression|basma|kımpreşın|Concrete is strong in compression.|Beton basmaya dayanıklıdır.
+shear|kesme (gerilmesi)|şiır|The pin failed in shear.|Pim kesmeden dolayı kırıldı.
+fatigue|yorulma|fıtiig|Fatigue starts with a small crack.|Yorulma küçük bir çatlakla başlar.
+crack|çatlak|krek|There is a crack in the shaft.|Milde bir çatlak var.
+friction|sürtünme|frikşın|Oil reduces friction.|Yağ sürtünmeyi azaltır.
+wear|aşınma|veır|Wear makes the part smaller.|Aşınma parçayı küçültür.
+steel|çelik|stiıl|Steel is stronger than aluminum.|Çelik alüminyumdan daha dayanıklıdır.
+cast iron|dökme demir|kast ayırn|Cast iron is hard but brittle.|Dökme demir sert ama gevrektir.
+alloy|alaşım|eloy|Brass is an alloy of copper and zinc.|Pirinç, bakır ve çinko alaşımıdır.
+hardness|sertlik|hardnıs|Heat treatment increases hardness.|Isıl işlem sertliği artırır.
+brittle|gevrek|britıl|Glass is a brittle material.|Cam gevrek bir malzemedir.
+ductile|sünek|daktayl|Copper is ductile.|Bakır sünektir.
+yield strength|akma dayanımı|yiıld strent|The stress is below the yield strength.|Gerilme akma dayanımının altında.
+safety factor|emniyet katsayısı|seyfti fektır|Choose a safety factor of two.|Emniyet katsayısını iki seç.
+# Isı ve akış
+heat|ısı|hiıt|Heat flows from hot to cold.|Isı sıcaktan soğuğa akar.
+temperature|sıcaklık|tempriçır|The temperature is rising.|Sıcaklık yükseliyor.
+pressure|basınç|preşır|Check the pressure in the tire.|Lastikteki basıncı kontrol et.
+flow|akış|flo|The flow is turbulent.|Akış türbülanslıdır.
+fluid|akışkan|fluid|Water is a fluid.|Su bir akışkandır.
+steam|buhar|stiım|Steam drives the turbine.|Buhar türbini çevirir.
+boiler|kazan|boylır|The boiler heats the water.|Kazan suyu ısıtır.
+radiator|radyatör|reydieytır|The radiator warms the room.|Radyatör odayı ısıtır.
+insulation|yalıtım|insıleyşın|Good insulation saves energy.|İyi yalıtım enerji tasarrufu sağlar.
+conduction|iletim|kındakşın|Metals transfer heat by conduction.|Metaller ısıyı iletimle aktarır.
+convection|taşınım|kınvekşın|Air moves heat by convection.|Hava ısıyı taşınımla iletir.
+radiation|ışınım|reydieyşın|The sun heats us by radiation.|Güneş bizi ışınımla ısıtır.
+turbine|türbin|törbayn|The turbine produces power.|Türbin güç üretir.
+compressor|kompresör|kımpresır|The compressor is very loud.|Kompresör çok gürültülü.
+pipe|boru|payp|The pipe is leaking.|Boru sızdırıyor.
+leak|sızıntı|liık|We found a leak near the valve.|Vananın yanında bir sızıntı bulduk.
+fan|fan, vantilatör|fen|The fan cools the motor.|Fan motoru soğutur.
+heat loss|ısı kaybı|hiıt los|Calculate the heat loss of the room.|Odanın ısı kaybını hesapla.
+efficiency|verim|ıfişınsi|The efficiency is thirty percent.|Verim yüzde otuzdur.
+density|yoğunluk|densıti|Oil has a lower density than water.|Yağın yoğunluğu sudan düşüktür.
+viscosity|viskozite|viskosıti|Honey has a high viscosity.|Balın viskozitesi yüksektir.
+nozzle|lüle, meme|nozıl|The fluid speeds up in the nozzle.|Akışkan lülede hızlanır.
+# Robot ve elektronik
+robot arm|robot kol|robot arm|The robot arm lifts the box.|Robot kol kutuyu kaldırır.
+joint|eklem|coynt|The robot has six joints.|Robotun altı eklemi var.
+gripper|tutucu|gripır|The gripper closes slowly.|Tutucu yavaşça kapanır.
+motor|motor (elektrik)|motır|The motor needs twelve volts.|Motor on iki volt ister.
+sensor|algılayıcı, sensör|sensır|The sensor detects the object.|Sensör nesneyi algılar.
+controller|denetleyici|kıntrolır|Connect the controller to the motor.|Denetleyiciyi motora bağla.
+circuit|devre|sörkıt|The circuit is open.|Devre açık.
+wire|kablo, tel|vayır|The red wire is positive.|Kırmızı kablo artıdır.
+voltage|gerilim|voltic|Measure the voltage of the battery.|Pilin gerilimini ölç.
+current|akım|karınt|The current is too high.|Akım çok yüksek.
+resistor|direnç|rizistır|Add a resistor to the circuit.|Devreye bir direnç ekle.
+switch|anahtar|sviç|Turn off the switch.|Anahtarı kapat.
+battery|pil, batarya|betıri|The battery is empty.|Pil bitmiş.
+power supply|güç kaynağı|pauır sıplay|The power supply gives five volts.|Güç kaynağı beş volt verir.
+solder|lehim, lehimlemek|sodır|Solder the wires carefully.|Kabloları dikkatle lehimle.
+speed|hız|spiıd|Increase the speed step by step.|Hızı adım adım artır.
+angle|açı|engıl|Set the angle to forty-five degrees.|Açıyı kırk beş dereceye ayarla.
+axis|eksen|eksis|The arm rotates around the axis.|Kol eksen etrafında döner.
+error|hata|erır|The error is less than one millimeter.|Hata bir milimetreden az.
+feedback|geri besleme|fiıd-bek|The encoder gives feedback.|Enkoder geri besleme verir.
+object|nesne|obcıkt|The camera finds the object.|Kamera nesneyi bulur.
+algorithm|algoritma|elgıridım|The algorithm chooses the shortest path.|Algoritma en kısa yolu seçer.
+# Kampüs ve iş
+assignment|ödev|ısaynmınt|The assignment is due on Friday.|Ödevin teslimi cuma günü.
+exam|sınav|igzem|I have an exam tomorrow.|Yarın bir sınavım var.
+lecture|ders (anlatım)|lekçır|The lecture starts at nine.|Ders dokuzda başlıyor.
+grade|not|greyd|I got a good grade.|İyi bir not aldım.
+deadline|son teslim tarihi|dedlayn|We missed the deadline.|Son tarihi kaçırdık.
+dormitory|yurt|dormıtori|I live in a dormitory.|Bir yurtta kalıyorum.
+internship|staj|intörnşip|I am looking for an internship.|Staj arıyorum.
+experience|deneyim|ikspiriıns|I have experience with CAD.|CAD deneyimim var.
+skill|beceri|skil|Welding is a useful skill.|Kaynak yararlı bir beceridir.
+interview|mülakat, görüşme|intırvyu|The interview went well.|Görüşme iyi geçti.
+salary|maaş|selıri|The salary is paid monthly.|Maaş aylık ödenir.
+meeting|toplantı|miıting|The meeting is at noon.|Toplantı öğlen.
+report|rapor|riport|Please send me the report.|Lütfen bana raporu gönder.
+solution|çözüm|sıluşın|We need a better solution.|Daha iyi bir çözüme ihtiyacımız var.
+improve|geliştirmek|impruuv|I want to improve my English.|İngilizcemi geliştirmek istiyorum.
+explain|açıklamak|ikspleyn|Can you explain it again?|Tekrar açıklayabilir misin?
+borrow|ödünç almak|boro|Can I borrow your calculator?|Hesap makineni ödünç alabilir miyim?
+available|uygun, müsait|ıveylıbıl|Are you available on Monday?|Pazartesi müsait misin?
+necessary|gerekli|nesıseri|Safety glasses are necessary.|Koruyucu gözlük gereklidir.
+suggest|önermek|sıcest|I suggest a simpler design.|Daha basit bir tasarım öneriyorum.
+measure|ölçmek|mejır|Measure twice, cut once.|İki kez ölç, bir kez kes.
+repair|onarmak|ripeır|We can repair the machine today.|Makineyi bugün onarabiliriz.

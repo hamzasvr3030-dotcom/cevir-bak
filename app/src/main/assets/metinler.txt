@@ -1,0 +1,28 @@
+# Rulman|B1
+A bearing supports a rotating shaft and reduces friction between moving parts.|Rulman, dönen mili taşır ve hareketli parçalar arasındaki sürtünmeyi azaltır.
+It carries the load and keeps the shaft in position while the machine is running.|Makine çalışırken yükü taşır ve mili yerinde tutar.
+If the bearing gets too hot, stop the machine and check the oil.|Rulman çok ısınırsa makineyi durdur ve yağı kontrol et.
+# Robot kol|B1
+A robot arm has several joints that work like a human arm.|Robot kolun, insan kolu gibi çalışan birkaç eklemi vardır.
+Each joint has a motor and a sensor.|Her eklemde bir motor ve bir sensör vardır.
+The controller reads the sensors and corrects small errors.|Denetleyici sensörleri okur ve küçük hataları düzeltir.
+The gripper at the end picks up the object.|Uçtaki tutucu nesneyi alır.
+# Isı kaybı|B1
+In winter, a warm room loses heat to the cold air outside.|Kışın sıcak bir oda, dışarıdaki soğuk havaya ısı kaybeder.
+Most of the heat escapes through windows and thin walls.|Isının çoğu pencerelerden ve ince duvarlardan kaçar.
+Good insulation reduces this heat loss.|İyi yalıtım bu ısı kaybını azaltır.
+The radiator must give back the same amount of heat.|Radyatör aynı miktarda ısıyı geri vermelidir.
+# İlk gün|A2
+Today is my first day at the workshop.|Bugün atölyedeki ilk günüm.
+My teacher shows me the machines one by one.|Öğretmenim bana makineleri tek tek gösteriyor.
+I must wear safety glasses and strong shoes.|Koruyucu gözlük ve sağlam ayakkabı giymeliyim.
+I am a little nervous, but everyone is kind.|Biraz heyecanlıyım ama herkes nazik.
+# Yorulma|B2
+A part can break even when the stress is far below its yield strength.|Bir parça, gerilme akma dayanımının çok altındayken bile kırılabilir.
+This happens when the load is repeated thousands of times.|Bu, yük binlerce kez tekrarlandığında olur.
+A tiny crack appears on the surface and slowly grows.|Yüzeyde minicik bir çatlak oluşur ve yavaşça büyür.
+Engineers avoid sharp corners because cracks usually start there.|Mühendisler keskin köşelerden kaçınır, çünkü çatlaklar genellikle orada başlar.
+# Kantinde|A2
+The canteen is very busy at noon.|Kantin öğlen çok kalabalık.
+I buy a tea and a sandwich, then I look for an empty table.|Bir çay ve sandviç alıyorum, sonra boş masa arıyorum.
+My friend saves a seat for me near the window.|Arkadaşım bana pencerenin yanında yer tutuyor.

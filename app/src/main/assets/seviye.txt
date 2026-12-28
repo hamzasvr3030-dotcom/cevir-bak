@@ -1,0 +1,12 @@
+A2|She ___ to school every day.|goes|go|going
+A2|I ___ a new phone last week.|bought|buy|buying
+A2|There ___ two books on the table.|are|is|be
+A2|This box is ___ than that one.|heavier|heavy|heaviest
+B1|If it rains, we ___ at home.|will stay|stayed|would stayed
+B1|I have lived here ___ 2023.|since|for|from
+B1|The machine ___ by the engineer yesterday.|was repaired|repaired|is repairing
+B1|You ___ touch it, it is very hot.|must not|do not have to|need
+B2|If I had known, I ___ you.|would have told|would tell|will tell
+B2|He denied ___ the window.|breaking|to break|break
+B2|By next June, she ___ her degree.|will have finished|finishes|has finished
+B2|The part, ___ was made of steel, did not break.|which|what|who

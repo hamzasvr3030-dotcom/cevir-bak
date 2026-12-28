@@ -12,9 +12,12 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
 
     <queries>
+        <intent><action android:name="android.speech.RecognitionService" /></intent>
         <package android:name="com.nusha.okuyucu" />
         <package android:name="com.kasa.merkez" />
         <package android:name="com.perde.oynatici" />
@@ -54,7 +57,7 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".ImageActivity" android:exported="true" android:label="Çevir Bak · Görsel">
+        <activity android:name=".ImageActivity" android:exported="true" android:label="Dilmaç · Görsel">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -62,17 +65,32 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".ConversationActivity" android:exported="false" android:screenOrientation="portrait" android:label="Çevir Bak · Konuşma" />
+        <activity android:name=".ConversationActivity" android:exported="false" android:screenOrientation="portrait" android:label="Dilmaç · Konuşma" />
         <activity android:name=".CameraActivity" android:exported="false" android:screenOrientation="portrait" />
 
         <service android:name=".OverlayService" android:exported="false" android:foregroundServiceType="mediaProjection" />
 
-        <service android:name=".CbTile" android:exported="true" android:label="Çevir Bak" android:icon="@drawable/ic_notif"
+        <service android:name=".CbTile" android:exported="true" android:label="Dilmaç" android:icon="@drawable/ic_notif"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
             <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
         </service>
 
+        <receiver android:name=".KelimeWidget" android:exported="false" android:label="Günün kelimesi">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wi_kelime" />
+        </receiver>
+        <receiver android:name=".SeriWidget" android:exported="false" android:label="Dilmaç serisi">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wi_seri" />
+        </receiver>
+        <receiver android:name=".MercekWidget" android:exported="false" android:label="Merceği aç">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wi_mercek" />
+        </receiver>
+        <receiver android:name=".Hatirlat$Alici" android:exported="false">
+            <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter>
+        </receiver>
         <receiver android:name=".InstallReceiver" android:exported="false" />
 
         <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.files" android:exported="false" android:grantUriPermissions="true">
