@@ -1,7 +1,6 @@
 package com.hamza.cevirbak2
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -12,34 +11,26 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** Dilmaç paleti: sarı sayfa, koyu mor mürekkep, mor vurgu. */
+/** Gece tasarımı: kömür zemin, tek soluk mor. Ink yazı, Green vurgu rengidir. */
 object C {
-    val Bg = Color(0xFFFFD23F); val Surface = Color(0xFFFFFFFF); val Surface2 = Color(0xFFEFE9FF); val Line = Color(0xFFD8CEFF)
-    val Ink = Color(0xFF1E1445); val Muted = Color(0xFF4A3F78)
-    val Green = Color(0xFF5B2EE5); val Teal = Color(0xFF5B2EE5)
-    val Red = Color(0xFFB3261E); val Amber = Color(0xFF9A4B00); val Sky = Color(0xFF5B2EE5)
-    val OnAccent = Color(0xFFFFFFFF)
-    val Sari = Color(0xFFFFD23F); val Lila = Color(0xFFD8CEFF); val Mercan = Color(0xFFFF8F6B); val Soluk = Color(0xFF6B6390)
-    val Glow = Brush.linearGradient(listOf(Green, Teal))
+    val Bg = Color(0xFF121416); val Surface = Color(0xFF1D2023); val Surface2 = Color(0xFF24282B); val Line = Color(0xFF2C3034); val Bos = Color(0xFF3A3F43)
+    val Ink = Color(0xFFE6E8E9); val Muted = Color(0xFF9BA1A5); val Soluk = Color(0xFF868C91)
+    val Green = Color(0xFFBBA9CF); val Teal = Green; val Secili = Color(0xFF2E2A36)
+    val Red = Color(0xFFE08A80); val Amber = Color(0xFFD69A83); val OnAccent = Color(0xFF121416); val Yanlis = Color(0xFF3A2B27)
 }
 
-// Bricolage Grotesque (Latin) — Çince/Japonca/Korece için sistemin yazı tipine düşülür.
-@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
-private fun bricolage(w: Int, opsz: Float) = androidx.compose.ui.text.font.Font(R.font.bricolage, FontWeight(w),
-    variationSettings = FontVariation.Settings(FontVariation.weight(w), FontVariation.Setting("opsz", opsz)))
-val Inter = FontFamily(bricolage(400, 16f), bricolage(500, 16f), bricolage(600, 16f), bricolage(700, 16f), bricolage(800, 16f))
-val InterDisplay = FontFamily(bricolage(600, 40f), bricolage(700, 40f), bricolage(800, 40f))
+// Hanken Grotesk (Latin). Çince, Japonca ve Korece için sistemin yazı tipine düşülür.
+val Inter = FontFamily(androidx.compose.ui.text.font.Font(R.font.hanken_light, FontWeight.Light), androidx.compose.ui.text.font.Font(R.font.hanken_regular, FontWeight.Normal), androidx.compose.ui.text.font.Font(R.font.hanken_medium, FontWeight.Medium), androidx.compose.ui.text.font.Font(R.font.hanken_semibold, FontWeight.SemiBold), androidx.compose.ui.text.font.Font(R.font.hanken_bold, FontWeight.Bold))
+val InterDisplay = Inter
 
 @Composable
 fun CbTheme(content: @Composable () -> Unit) {
@@ -49,7 +40,7 @@ fun CbTheme(content: @Composable () -> Unit) {
         titleLarge = t.titleLarge.copy(fontFamily = InterDisplay), titleMedium = t.titleMedium.copy(fontFamily = Inter), titleSmall = t.titleSmall.copy(fontFamily = Inter),
         bodyLarge = t.bodyLarge.copy(fontFamily = Inter), bodyMedium = t.bodyMedium.copy(fontFamily = Inter), bodySmall = t.bodySmall.copy(fontFamily = Inter),
         labelLarge = t.labelLarge.copy(fontFamily = Inter), labelMedium = t.labelMedium.copy(fontFamily = Inter), labelSmall = t.labelSmall.copy(fontFamily = Inter)) }
-    MaterialTheme(colorScheme = lightColorScheme(primary = C.Green, onPrimary = C.OnAccent, secondary = C.Teal, onSecondary = C.OnAccent, background = C.Bg, surface = C.Surface,
+    MaterialTheme(colorScheme = darkColorScheme(primary = C.Green, onPrimary = C.OnAccent, secondary = C.Teal, onSecondary = C.OnAccent, background = C.Bg, surface = C.Surface,
         surfaceVariant = C.Surface2, onSurface = C.Ink, onBackground = C.Ink, onSurfaceVariant = C.Muted, outline = C.Line, error = C.Red,
         surfaceContainer = C.Surface, surfaceContainerHigh = C.Surface2, surfaceContainerHighest = C.Surface2, surfaceContainerLow = C.Surface, surfaceContainerLowest = C.Bg), typography = t) {
         CompositionLocalProvider(LocalContentColor provides C.Ink, LocalTextStyle provides TextStyle(fontFamily = Inter), content = content)
@@ -62,9 +53,7 @@ fun Cap(text: String, color: Color = C.Muted, modifier: Modifier = Modifier) =
 
 @Composable
 fun Panel(modifier: Modifier = Modifier, pad: Dp = 16.dp, accent: Color? = null, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
-    val sh = RoundedCornerShape(22.dp)
-    Column(modifier.clip(sh).background(if (accent != null) Brush.linearGradient(listOf(accent.copy(alpha = 0.14f), C.Surface)) else Brush.linearGradient(listOf(C.Surface, C.Surface)))
-        .border(1.dp, accent?.copy(alpha = 0.35f) ?: C.Line, sh).let { if (onClick != null) it.clickable(onClick = onClick) else it }.padding(pad), content = content)
+    Column(modifier.clip(RoundedCornerShape(18.dp)).background(C.Surface).let { if (onClick != null) it.clickable(onClick = onClick) else it }.padding(pad), content = content)
 }
 
 @Composable
@@ -76,7 +65,7 @@ fun Pill(text: String, selected: Boolean, color: Color = C.Green, modifier: Modi
 @Composable
 fun Row2(icon: ImageVector, title: String, sub: String? = null, color: Color = C.Green, trailing: @Composable (() -> Unit)? = null, onClick: (() -> Unit)? = null) {
     Row(Modifier.fillMaxWidth().let { if (onClick != null) it.clickable(onClick = onClick) else it }.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(36.dp).clip(RoundedCornerShape(11.dp)).background(color.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) { Icon(icon, null, tint = color, modifier = Modifier.size(20.dp)) }
+        Box(Modifier.size(36.dp).clip(RoundedCornerShape(11.dp)).background(C.Surface2), contentAlignment = Alignment.Center) { Icon(icon, null, tint = if (color == C.Red) color else C.Muted, modifier = Modifier.size(20.dp)) }
         Column(Modifier.padding(start = 12.dp, end = 10.dp).weight(1f)) { Text(title, fontWeight = FontWeight.Medium, fontSize = 15.sp); if (sub != null) Text(sub, color = C.Muted, fontSize = 13.sp) }
         trailing?.invoke()
     }

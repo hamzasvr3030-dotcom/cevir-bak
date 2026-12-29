@@ -56,7 +56,7 @@ class MainActivity : FragmentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge(SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT), SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
+        enableEdgeToEdge(SystemBarStyle.dark(android.graphics.Color.TRANSPARENT), SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
         Store.init(this); if (Store.s.kilit) KilitKelime.basla(this)
         locked = Store.s.lock; al(intent)
         setContent {
@@ -120,7 +120,7 @@ fun HomeScreen() {
         Spacer(Modifier.height(14.dp))
         // dil çifti: tek dokunuşla yer değiştirir
         var langPick by remember { mutableStateOf<String?>(null) }
-        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(C.Surface).border(1.dp, C.Line, RoundedCornerShape(22.dp)).padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(C.Surface).padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).clickable { langPick = "from" }.padding(12.dp)) { Cap("Kaynak"); Text(if (s.from == "auto") "Otomatik algıla" else langName(s.from), fontWeight = FontWeight.SemiBold, fontSize = 17.sp) }
             Box(Modifier.size(42.dp).clip(CircleShape).background(C.Surface2).clickable { if (s.from != "auto") Store.settings { it.copy(from = it.to, to = it.from) } else Toast.makeText(ctx, "Kaynak otomatikken yer değiştirilemez", Toast.LENGTH_SHORT).show() }, contentAlignment = Alignment.Center) {
                 Icon(Icons.Rounded.SwapHoriz, "Yer değiştir", tint = C.Green)
@@ -160,11 +160,10 @@ fun Orb(on: Boolean, onClick: () -> Unit) {
     val t = rememberInfiniteTransition(label = "orb")
     val pulse by t.animateFloat(0.92f, 1.06f, infiniteRepeatable(tween(1800, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "p")
     Box(Modifier.size(200.dp), contentAlignment = Alignment.Center) {
-        Box(Modifier.size(200.dp).scale(if (Store.s.reduceMotion) 1f else pulse).clip(CircleShape).background(Brush.radialGradient(listOf((if (on) C.Teal else C.Green).copy(alpha = 0.35f), Color.Transparent))))
-        Box(Modifier.size(140.dp).clip(CircleShape).background(Brush.linearGradient(if (on) listOf(C.Teal, C.Green.copy(alpha = 0.7f)) else listOf(C.Green, C.Teal))).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(140.dp).clip(CircleShape).background(if (on) C.Surface2 else C.Green).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(if (on) "Durdur" else "Başlat", color = C.OnAccent, fontWeight = FontWeight.Bold, fontSize = 22.sp, fontFamily = InterDisplay)
-                Text(if (on) "baloncuk açık" else "baloncuğu aç", color = C.OnAccent.copy(alpha = 0.75f), fontSize = 12.sp)
+                Text(if (on) "Durdur" else "Başlat", color = if (on) C.Ink else C.OnAccent, fontWeight = FontWeight.SemiBold, fontSize = 22.sp, fontFamily = InterDisplay)
+                Text(if (on) "baloncuk açık" else "baloncuğu aç", color = (if (on) C.Ink else C.OnAccent).copy(alpha = 0.75f), fontSize = 12.sp)
             }
         }
     }
@@ -172,7 +171,7 @@ fun Orb(on: Boolean, onClick: () -> Unit) {
 
 @Composable
 fun Source(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, modifier: Modifier, onClick: () -> Unit) {
-    Column(modifier.clip(RoundedCornerShape(18.dp)).background(C.Surface).border(1.dp, C.Line, RoundedCornerShape(18.dp)).clickable(onClick = onClick).padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(modifier.clip(RoundedCornerShape(18.dp)).background(C.Surface).clickable(onClick = onClick).padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Icon(icon, null, tint = C.Teal); Text(label, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
     }
 }
@@ -267,9 +266,9 @@ fun SettingsScreen() {
         Cap("Baloncuk", modifier = Modifier.padding(top = 22.dp, bottom = 8.dp))
         Panel {
             // canlı önizleme
-            Box(Modifier.fillMaxWidth().height(90.dp).clip(RoundedCornerShape(16.dp)).background(Brush.linearGradient(listOf(Color(0xFF1C2A40), Color(0xFF3A2A1C))))) {
+            Box(Modifier.fillMaxWidth().height(90.dp).clip(RoundedCornerShape(16.dp)).background(C.Surface2)) {
                 val sz = listOf(46, 56, 68)[s.bubbleSize].dp
-                Box(Modifier.align(Alignment.CenterEnd).offset(x = if (s.edgeHide) sz * 0.35f else 0.dp).size(sz).alpha(s.bubbleAlpha).clip(CircleShape).background(Brush.radialGradient(listOf(C.Green, C.Teal.copy(alpha = 0.85f), C.Teal.copy(alpha = 0.35f)))), contentAlignment = Alignment.Center) {
+                Box(Modifier.align(Alignment.CenterEnd).offset(x = if (s.edgeHide) sz * 0.35f else 0.dp).size(sz).alpha(s.bubbleAlpha).clip(CircleShape).background(C.Green), contentAlignment = Alignment.Center) {
                     Text("文", color = C.OnAccent, fontWeight = FontWeight.Bold)
                 }
             }

@@ -320,7 +320,7 @@ fun CameraScreen(onClose: () -> Unit) {
                 if (live) { frozen = previewView?.bitmap; live = false } else { frozen = null; live = true }
             }, contentAlignment = Alignment.Center) { Icon(if (live) Icons.Rounded.PhotoCamera else Icons.Rounded.Videocam, if (live) "Dondur" else "Canlıya dön", tint = C.OnAccent, modifier = Modifier.size(32.dp)) }
             IconButton(onClick = { controller.enableTorch(controller.torchState.value != 1) }, Modifier.clip(CircleShape).background(C.Surface)) { Icon(Icons.Rounded.FlashlightOn, "Fener") }
-            IconButton(onClick = { asil = !asil }, Modifier.clip(CircleShape).background(if (asil) C.Sari else C.Surface)) { Icon(Icons.Rounded.Translate, if (asil) "Çeviriyi göster" else "Aslını göster") }
+            IconButton(onClick = { asil = !asil }, Modifier.clip(CircleShape).background(if (asil) C.Green else C.Surface)) { Icon(Icons.Rounded.Translate, if (asil) "Çeviriyi göster" else "Aslını göster") }
         }
     }
     tapped?.let { b -> ResultSheet(b.text, "Kamera") { tapped = null } }
