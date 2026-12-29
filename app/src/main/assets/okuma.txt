@@ -1,0 +1,120 @@
+# Laminer ve türbülanslı akış|B1|What does the Reynolds number tell us?|Whether the flow is laminar or turbulent|How hot the fluid is|How long the pipe is
+When water moves slowly in a pipe, it flows in smooth layers.|Su boruda yavaş hareket ettiğinde düzgün katmanlar hâlinde akar.
+Engineers call this laminar flow.|Mühendisler buna laminer akış der.
+If the speed increases, the layers mix and the flow becomes turbulent.|Hız artarsa katmanlar karışır ve akış türbülanslı olur.
+The Reynolds number tells us which type of flow we should expect.|Reynolds sayısı hangi tür akışı beklememiz gerektiğini söyler.
+In a round pipe, flow is usually laminar when this number is below about 2300.|Yuvarlak bir boruda bu sayı yaklaşık 2300'ün altındayken akış genellikle laminerdir.
+# Isının üç yolu|B1|How does heat travel through empty space?|By radiation|By conduction|By convection
+Heat moves from a hot object to a cold one in three ways.|Isı, sıcak cisimden soğuk cisme üç yolla geçer.
+Conduction happens inside a solid, for example along a metal spoon.|İletim bir katının içinde olur, örneğin metal bir kaşık boyunca.
+Convection needs a moving fluid such as air or water.|Taşınım, hava ya da su gibi hareket eden bir akışkan ister.
+Radiation needs no material at all, so the Sun can warm the Earth.|Işınım hiçbir malzeme istemez, bu yüzden Güneş Dünya'yı ısıtabilir.
+In a real machine, all three usually occur at the same time.|Gerçek bir makinede üçü genellikle aynı anda gerçekleşir.
+# Dişli çarklar|B1|What happens when a small gear drives a large gear?|The speed drops and the torque rises|The speed and the torque both rise|Nothing changes
+Gears transfer motion and power between two shafts.|Dişliler iki mil arasında hareket ve güç aktarır.
+When a small gear drives a large one, the output turns more slowly.|Küçük bir dişli büyük olanı çevirdiğinde çıkış daha yavaş döner.
+At the same time, the torque on the output shaft increases.|Aynı anda çıkış milindeki tork artar.
+This is why a bicycle has a low gear for climbing hills.|Bisiklette yokuş çıkmak için düşük vites olmasının nedeni budur.
+Good lubrication reduces wear and keeps the gears quiet.|İyi yağlama aşınmayı azaltır ve dişlileri sessiz tutar.
+# Güvenlik önce|A2|What must you do before you clean the machine?|Turn off the power|Open the window|Call your friend
+Always wear safety glasses in the workshop.|Atölyede her zaman koruyucu gözlük tak.
+Do not wear loose clothes near a moving machine.|Hareket eden bir makinenin yanında bol giysi giyme.
+Turn off the power before you clean the machine.|Makineyi temizlemeden önce elektriği kapat.
+Keep the floor dry, because oil and water are slippery.|Zemini kuru tut, çünkü yağ ve su kaygandır.
+If something looks wrong, press the red button and tell your teacher.|Yanlış görünen bir şey varsa kırmızı düğmeye bas ve öğretmenine haber ver.
+# Gerilme ve şekil değiştirme|B2|What happens to a part after it passes its yield point?|It stays permanently deformed|It becomes lighter|It returns to its original length
+Stress is the internal force divided by the area that carries it.|Gerilme, iç kuvvetin onu taşıyan alana bölünmesidir.
+Strain describes how much a material stretches compared with its original length.|Şekil değiştirme, malzemenin ilk boyuna göre ne kadar uzadığını anlatır.
+In the elastic region, the part returns to its original shape when the load is removed.|Elastik bölgede yük kaldırıldığında parça ilk şekline döner.
+Beyond the yield point, some of the deformation becomes permanent.|Akma noktasının ötesinde şekil değişiminin bir kısmı kalıcı olur.
+Designers therefore keep the working stress well below the yield strength.|Bu yüzden tasarımcılar çalışma gerilmesini akma dayanımının epey altında tutar.
+# Emniyet katsayısı|B2|Why is a safety factor needed?|Because loads and materials are never known exactly|Because it makes the part cheaper|Because it removes all risk
+No engineer knows the real load on a part exactly.|Hiçbir mühendis bir parçadaki gerçek yükü tam olarak bilmez.
+Materials also vary, even when they come from the same factory.|Malzemeler de aynı fabrikadan gelseler bile farklılık gösterir.
+A safety factor covers this uncertainty by making the part stronger than necessary.|Emniyet katsayısı, parçayı gerekenden sağlam yaparak bu belirsizliği karşılar.
+A higher factor is safer, but it also adds weight and cost.|Daha yüksek katsayı daha güvenlidir ama ağırlık ve maliyet de ekler.
+Choosing the right value is a balance between risk and economy.|Doğru değeri seçmek, risk ile ekonomi arasında bir dengedir.
+# Buzdolabı nasıl soğutur|B1|Where does the refrigerant absorb heat?|In the evaporator|In the compressor|In the kitchen air
+A refrigerator does not create cold; it removes heat.|Buzdolabı soğuk üretmez, ısıyı dışarı atar.
+A liquid called refrigerant evaporates inside and absorbs heat from the food.|Soğutucu akışkan denen bir sıvı içeride buharlaşır ve yiyeceklerden ısı alır.
+This happens in a part called the evaporator.|Bu, evaporatör denen parçada olur.
+The compressor then raises the pressure and temperature of the gas.|Ardından kompresör gazın basıncını ve sıcaklığını yükseltir.
+Finally, the hot gas gives its heat to the room and becomes liquid again.|Son olarak sıcak gaz ısısını odaya verir ve yeniden sıvı olur.
+# Servo motor|B1|How does a servo know its position?|It measures it with a sensor|It counts the days|It asks the battery
+A servo motor can turn to an exact angle and stay there.|Servo motor tam bir açıya dönüp orada kalabilir.
+Inside it, a small sensor measures the position of the shaft.|İçinde küçük bir sensör milin konumunu ölçer.
+A control circuit compares this position with the target.|Bir kontrol devresi bu konumu hedefle karşılaştırır.
+If there is an error, the motor moves until the error is almost zero.|Hata varsa motor, hata sıfıra yaklaşana kadar hareket eder.
+Robot arms use servos because they need precise joints.|Robot kollar servo kullanır, çünkü hassas eklemlere ihtiyaçları vardır.
+# Ölçü almak|A2|What do you use to measure the diameter of a small shaft?|A caliper|A clock|A hammer
+I use a caliper to measure the diameter of the shaft.|Milin çapını ölçmek için kumpas kullanırım.
+First, I clean the part with a dry cloth.|Önce parçayı kuru bir bezle temizlerim.
+Then I close the jaws gently and read the number.|Sonra çeneleri yavaşça kapatır ve sayıyı okurum.
+I measure three times and write the average.|Üç kez ölçer ve ortalamasını yazarım.
+A small mistake here can stop the whole machine later.|Buradaki küçük bir hata sonra bütün makineyi durdurabilir.
+# Rulman arızası|B2|What is often the first sign of bearing damage?|A change in noise or vibration|A change in colour|A lower price
+Bearings rarely fail without giving some warning.|Rulmanlar nadiren uyarı vermeden bozulur.
+A change in noise or vibration is often the first sign of damage.|Ses ya da titreşimdeki değişim çoğu zaman hasarın ilk belirtisidir.
+Dirt, poor lubrication and misalignment are the most common causes.|Kir, kötü yağlama ve eksen kaçıklığı en sık görülen nedenlerdir.
+Technicians record vibration regularly so that they can plan the repair in advance.|Teknisyenler onarımı önceden planlayabilmek için titreşimi düzenli kaydeder.
+Replacing a bearing on time costs far less than an unexpected stop.|Rulmanı zamanında değiştirmek, beklenmedik bir duruştan çok daha ucuza gelir.
+# Kaynak|B1|Why do welders wear a dark mask?|To protect their eyes from bright light|To stay warm|To hear better
+Welding joins two metal parts by melting them together.|Kaynak, iki metal parçayı eriterek birleştirir.
+The electric arc is extremely hot and very bright.|Elektrik arkı aşırı sıcak ve çok parlaktır.
+Welders wear a dark mask to protect their eyes from this light.|Kaynakçılar gözlerini bu ışıktan korumak için koyu maske takar.
+After the metal cools, they check the joint for cracks and holes.|Metal soğuduktan sonra birleşim yerini çatlak ve boşluk için kontrol ederler.
+A good weld can be as strong as the metal around it.|İyi bir kaynak, çevresindeki metal kadar sağlam olabilir.
+# Bernoulli ilkesi|B2|What happens to the pressure when the speed of the fluid increases?|It decreases|It increases|It becomes zero
+Bernoulli's principle links the speed, pressure and height of a flowing fluid.|Bernoulli ilkesi, akan bir akışkanın hızını, basıncını ve yüksekliğini birbirine bağlar.
+When the fluid speeds up at the same height, its pressure decreases.|Akışkan aynı yükseklikte hızlandığında basıncı azalır.
+This explains why a narrow section of a pipe shows a lower pressure.|Bu, borunun dar kısmında neden daha düşük basınç görüldüğünü açıklar.
+The simple form of the equation ignores friction.|Denklemin basit biçimi sürtünmeyi hesaba katmaz.
+In long pipes, engineers must add a term for the energy that is lost.|Uzun borularda mühendisler kaybolan enerji için bir terim eklemelidir.
+# Üç boyutlu yazıcı|A2|What does a 3D printer do first?|It heats the plastic|It paints the part|It cuts the metal
+A 3D printer builds an object layer by layer.|Üç boyutlu yazıcı bir nesneyi katman katman oluşturur.
+First, the printer heats the plastic until it is soft.|Önce yazıcı plastiği yumuşayana kadar ısıtır.
+Then the nozzle moves and draws a thin line.|Sonra nozul hareket eder ve ince bir çizgi çeker.
+The next layer goes on top of the first one.|Sonraki katman ilkinin üstüne gelir.
+A small part can take two hours, so you need patience.|Küçük bir parça iki saat sürebilir, bu yüzden sabır gerekir.
+# Pompa ve kavitasyon|B2|What causes cavitation?|Vapour bubbles that collapse near the blades|Too much oil in the motor|Cold weather only
+Cavitation occurs when the pressure in a pump falls below the vapour pressure of the liquid.|Kavitasyon, pompadaki basınç sıvının buhar basıncının altına düştüğünde oluşur.
+Small vapour bubbles form and are carried towards the blades.|Küçük buhar kabarcıkları oluşur ve kanatlara doğru taşınır.
+When the pressure rises again, the bubbles collapse violently.|Basınç yeniden yükseldiğinde kabarcıklar şiddetle çöker.
+The sound resembles gravel moving through the pump.|Ses, pompadan geçen çakılı andırır.
+Over time, the surface of the blades becomes rough and the efficiency drops.|Zamanla kanatların yüzeyi pürüzlenir ve verim düşer.
+# Kalorifer sistemi|B1|What moves the hot water to the radiators?|A pump|A fan|A valve
+In a heating system, the boiler warms the water.|Kalorifer sisteminde kazan suyu ısıtır.
+A pump sends the hot water through the pipes to the radiators.|Bir pompa sıcak suyu borularla radyatörlere gönderir.
+Each radiator gives its heat to the room, and the cooler water returns.|Her radyatör ısısını odaya verir ve soğuyan su geri döner.
+A thermostatic valve controls how much water enters the radiator.|Termostatik vana radyatöre ne kadar su gireceğini ayarlar.
+If one radiator stays cold, there may be air inside it.|Bir radyatör soğuk kalıyorsa içinde hava olabilir.
+# Takım toplantısı|A2|When is the next meeting?|On Friday afternoon|On Monday morning|Tonight
+Our robot team meets twice a week.|Robot takımımız haftada iki kez toplanıyor.
+Today we talk about the motors and the budget.|Bugün motorları ve bütçeyi konuşuyoruz.
+I am responsible for the electronics.|Elektronikten ben sorumluyum.
+My friend draws the parts on the computer.|Arkadaşım parçaları bilgisayarda çiziyor.
+We will meet again on Friday afternoon.|Cuma öğleden sonra yeniden toplanacağız.
+# Verim|B1|Why can no real machine have 100% efficiency?|Some energy is always lost|Machines are too heavy|Electricity is expensive
+Efficiency compares the useful output with the energy we put in.|Verim, işe yarayan çıktıyı verdiğimiz enerjiyle karşılaştırır.
+No real machine is perfect, because some energy is always lost.|Hiçbir gerçek makine kusursuz değildir, çünkü her zaman biraz enerji kaybolur.
+Friction, for example, turns part of the energy into heat.|Örneğin sürtünme enerjinin bir kısmını ısıya çevirir.
+A small improvement can save a lot of money in a large factory.|Küçük bir iyileştirme büyük bir fabrikada çok para kazandırabilir.
+That is why engineers measure losses before they change a design.|Bu yüzden mühendisler tasarımı değiştirmeden önce kayıpları ölçer.
+# Alaşımlı çelik|B2|What is usually sacrificed when steel becomes harder?|Toughness|Colour|Weight
+Pure iron is relatively soft, so it is seldom used on its own.|Saf demir görece yumuşaktır, bu yüzden nadiren tek başına kullanılır.
+A small amount of carbon makes it considerably harder and stronger.|Az miktarda karbon onu belirgin biçimde daha sert ve dayanıklı yapar.
+However, a harder steel is usually less tough and may crack suddenly.|Ancak daha sert çelik genellikle daha az toktur ve aniden çatlayabilir.
+Chromium improves resistance to corrosion, whereas manganese increases strength.|Krom korozyon direncini artırır, mangan ise dayanımı yükseltir.
+Heat treatment allows the same alloy to be adjusted for very different purposes.|Isıl işlem, aynı alaşımın çok farklı amaçlara göre ayarlanmasını sağlar.
+# Cıvata neden gevşer|B1|What can stop a nut from loosening?|A lock washer|A longer cable|More water
+A bolted joint is strong only if the bolt is tight enough.|Cıvatalı bağlantı, ancak cıvata yeterince sıkıysa sağlamdır.
+Vibration can slowly turn the nut and reduce the clamping force.|Titreşim somunu yavaşça çevirebilir ve sıkma kuvvetini azaltabilir.
+A lock washer or a second nut helps to prevent this.|Yaylı rondela ya da ikinci bir somun bunu önlemeye yardım eder.
+Mechanics use a torque wrench to apply the correct force.|Mekanikçiler doğru kuvveti uygulamak için tork anahtarı kullanır.
+Too much torque is also dangerous, because the bolt may break.|Fazla tork da tehlikelidir, çünkü cıvata kopabilir.
+# Teknik rapor yazmak|B2|Where should the main result appear?|At the beginning|Only in a table|In the last reference
+A technical report should help a busy reader make a decision.|Teknik rapor, meşgul bir okurun karar vermesine yardım etmelidir.
+For this reason, the main result belongs at the beginning, not at the end.|Bu nedenle ana sonuç sonda değil, başta yer almalıdır.
+Every figure needs a number, a clear title and correct units.|Her şeklin bir numaraya, açık bir başlığa ve doğru birimlere ihtiyacı vardır.
+Assumptions must be stated openly so that others can check the calculation.|Başkaları hesabı denetleyebilsin diye kabuller açıkça belirtilmelidir.
+Short sentences are not a sign of weak writing; they save the reader's time.|Kısa cümleler zayıf yazının belirtisi değildir, okurun zamanını kazandırır.

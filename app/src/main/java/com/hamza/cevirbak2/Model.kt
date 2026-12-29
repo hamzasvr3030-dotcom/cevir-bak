@@ -84,6 +84,10 @@ enum class Engine(val label: String, val privacy: String) {
     val otoKelime: Boolean = true,
     val hatirlat: Boolean = false,
     val hatirlatSaat: Int = 19,
+    // 3.1
+    val kilit: Boolean = false,
+    /** iki soru arasında en az kaç dakika; 0 = her açışta */
+    val kilitDk: Int = 10,
 )
 
 /** Çöp kutusu: 30 gün bekler. */
@@ -98,6 +102,7 @@ enum class Engine(val label: String, val privacy: String) {
     val quizDays: List<String> = emptyList(),
     val cop: List<Cop> = emptyList(),
     val sahne: Map<String, Int> = emptyMap(),     // sahne → en iyi ortalama telaffuz
+    val okunan: Map<String, String> = emptyMap(),  // okuma metni → okunduğu gün
     val otoGun: Map<String, Int> = emptyMap(),    // gün → otomatik eklenen kelime sayısı
     val lastBubbleY: Int = 400, val lastBubbleRight: Boolean = true,
 )

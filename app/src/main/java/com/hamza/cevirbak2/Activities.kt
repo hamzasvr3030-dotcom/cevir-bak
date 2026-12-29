@@ -272,27 +272,31 @@ fun CameraScreen(onClose: () -> Unit) {
     var live by remember { mutableStateOf(true) }
     var frozen by remember { mutableStateOf<Bitmap?>(null) }
     var blocks by remember { mutableStateOf<List<Block>>(emptyList()) }
-    var lastKey by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var tapped by remember { mutableStateOf<Block?>(null) }
     var previewView by remember { mutableStateOf<PreviewView?>(null) }
+    val renkler = remember { mutableStateMapOf<String, Int>() }; var asil by remember { mutableStateOf(false) }
     val density = LocalDensity.current
     if (!granted) { Box(Modifier.fillMaxSize().background(C.Bg)); return }
     val controller = remember { LifecycleCameraController(ctx) }
+    val bellek = remember { HashMap<String, String>() }; val istenen = remember { HashSet<String>() }
     DisposableEffect(Unit) {
         val rec = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
         controller.setImageAnalysisAnalyzer(ContextCompat.getMainExecutor(ctx), MlKitAnalyzer(listOf(rec), COORDINATE_SYSTEM_VIEW_REFERENCED, ContextCompat.getMainExecutor(ctx)) { res ->
-            if (!live || busy) return@MlKitAnalyzer
+            if (!live) return@MlKitAnalyzer
             val t = res.getValue(rec) ?: return@MlKitAnalyzer
             val found = t.textBlocks.mapNotNull { b -> b.boundingBox?.let { Block(b.lines.joinToString(" ") { it.text }, Rect(it), b.lines.size, false) } }.filter { it.text.length > 1 }
-            val key = found.joinToString("|") { it.text }
-            if (key == lastKey || found.isEmpty()) { if (found.isEmpty()) blocks = emptyList(); return@MlKitAnalyzer }
-            lastKey = key; busy = true
+            // yer her karede güncellenir; çeviri bellekten gelir
+            blocks = Tabela.esle(blocks, found, bellek); val yeni = found.map { it.text }.filter { it !in bellek && it !in istenen }
+            if (yeni.isEmpty() || busy) return@MlKitAnalyzer
+            busy = true; istenen += yeni; val resim = previewView?.bitmap
             scope.launch {
-                val src = if (Store.s.from == "auto") LangId.detect(key) else Store.s.from
-                runCatching { Translate.blocks(found, src, Store.s.to, Engine.MLKIT) }
-                found.forEach { it.tr = it.tr.ifBlank { it.text } }
-                blocks = found; busy = false
+                val src = if (Store.s.from == "auto") LangId.detect(yeni.joinToString(" ")) else Store.s.from
+                val l = yeni.map { x -> Block(x, Rect(), 1, false) }
+                if (src == Store.s.to) l.forEach { it.tr = it.text } else runCatching { Translate.blocks(l, src, Store.s.to, Engine.MLKIT) }
+                l.forEach { bellek[it.text] = it.tr.ifBlank { it.text } }
+                if (resim != null) found.forEach { b -> renkler[b.text] = withContext(Dispatchers.Default) { Tabela.renk(resim, b.box) } }
+                blocks = Tabela.esle(blocks, blocks, bellek); if (bellek.size > 400) { bellek.clear(); istenen.clear(); renkler.clear() }; busy = false
             }
         })
         controller.bindToLifecycle(owner)
@@ -301,22 +305,35 @@ fun CameraScreen(onClose: () -> Unit) {
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         AndroidView({ c -> PreviewView(c).apply { this.controller = controller; scaleType = PreviewView.ScaleType.FILL_CENTER; previewView = this } }, Modifier.fillMaxSize())
         frozen?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds) }
-        blocks.forEach { b ->
+        if (!asil) blocks.filter { it.tr.isNotBlank() }.forEach { b -> val zemin = renkler[b.text] ?: 0xFFFFFFFF.toInt(); val yazi = if (Tabela.parlak(zemin)) Color(0xFF101413) else Color.White
             Box(Modifier.offset { IntOffset(b.box.left, b.box.top) }.size(with(density) { b.box.width().toDp() }, with(density) { b.box.height().toDp() })
-                .clip(RoundedCornerShape(4.dp)).background(Color(0xF2FFFFFF)).clickable { tapped = b }.padding(2.dp)) {
-                BasicText(b.tr, style = TextStyle(color = Color(0xFF101413), fontFamily = Inter), autoSize = TextAutoSize.StepBased(5.sp, 28.sp, 0.5.sp))
+                .clip(RoundedCornerShape(4.dp)).background(Color(zemin)).clickable { tapped = b }.padding(2.dp)) {
+                BasicText(b.tr, style = TextStyle(color = yazi, fontFamily = Inter, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold), autoSize = TextAutoSize.StepBased(5.sp, 28.sp, 0.5.sp))
             }
         }
         Column(Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(if (live) "Canlı · tabela, menü, kitap sayfası" else "Fotoğraf · dokunarak ayrıntı", fontSize = 13.sp, modifier = Modifier.clip(CircleShape).background(C.Surface.copy(alpha = 0.9f)).padding(horizontal = 14.dp, vertical = 7.dp))
+            Text(if (live) if (blocks.isEmpty()) "Kamerayı yazıya tut" else "Çeviri yazının üstünde" else "Donduruldu, yazıya dokun", fontSize = 13.sp, modifier = Modifier.clip(CircleShape).background(C.Surface.copy(alpha = 0.9f)).padding(horizontal = 14.dp, vertical = 7.dp))
         }
         Row(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
             IconButton(onClick = onClose, Modifier.clip(CircleShape).background(C.Surface)) { Icon(Icons.Rounded.Close, "Kapat") }
             Box(Modifier.size(74.dp).clip(CircleShape).background(C.Green).clickable {
-                if (live) { frozen = previewView?.bitmap; live = false } else { frozen = null; live = true; lastKey = "" }
+                if (live) { frozen = previewView?.bitmap; live = false } else { frozen = null; live = true }
             }, contentAlignment = Alignment.Center) { Icon(if (live) Icons.Rounded.PhotoCamera else Icons.Rounded.Videocam, if (live) "Dondur" else "Canlıya dön", tint = C.OnAccent, modifier = Modifier.size(32.dp)) }
             IconButton(onClick = { controller.enableTorch(controller.torchState.value != 1) }, Modifier.clip(CircleShape).background(C.Surface)) { Icon(Icons.Rounded.FlashlightOn, "Fener") }
+            IconButton(onClick = { asil = !asil }, Modifier.clip(CircleShape).background(if (asil) C.Sari else C.Surface)) { Icon(Icons.Rounded.Translate, if (asil) "Çeviriyi göster" else "Aslını göster") }
         }
     }
     tapped?.let { b -> ResultSheet(b.text, "Kamera") { tapped = null } }
+}
+
+/** Canlı çeviride yazı kutularını izler: aynı metnin kutusu eski yerinden yumuşakça kayar, titremez. */
+object Tabela {
+    fun esle(eski: List<Block>, yeni: List<Block>, bellek: Map<String, String>): List<Block> = yeni.map { y -> val e = eski.firstOrNull { it.text == y.text && kotlin.math.abs(it.box.centerX() - y.box.centerX()) < y.box.width() && kotlin.math.abs(it.box.centerY() - y.box.centerY()) < y.box.height() * 3 }
+        val k = if (e == null) y.box else Rect(ara(e.box.left, y.box.left), ara(e.box.top, y.box.top), ara(e.box.right, y.box.right), ara(e.box.bottom, y.box.bottom)); y.copy(box = k, tr = bellek[y.text] ?: e?.tr ?: "") }
+    private fun ara(a: Int, b: Int) = a + ((b - a) * .55f).let { if (it > 0) kotlin.math.ceil(it) else kotlin.math.floor(it) }.toInt()
+    /** Yazının hemen çevresindeki zemin rengi: kenar noktalarının ortancası. */
+    fun renk(b: Bitmap, r: Rect): Int { val p = ArrayList<Int>(); fun al(x: Int, y: Int) { if (x in 0 until b.width && y in 0 until b.height) p += b.getPixel(x, y) }; for (i in 0..12) { val x = r.left + r.width() * i / 12; al(x, r.top - 3); al(x, r.bottom + 3); val y = r.top + r.height() * i / 12; al(r.left - 3, y); al(r.right + 3, y) }
+        if (p.isEmpty()) return 0xFFFFFFFF.toInt(); fun o(s: Int) = p.map { it shr s and 255 }.sorted()[p.size / 2]
+ return (0xFF shl 24) or (o(16) shl 16) or (o(8) shl 8) or o(0) }
+    fun parlak(c: Int) = .299 * (c shr 16 and 255) + .587 * (c shr 8 and 255) + .114 * (c and 255) > 140
 }

@@ -57,7 +57,7 @@ class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT), SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
-        Store.init(this)
+        Store.init(this); if (Store.s.kilit) KilitKelime.basla(this)
         locked = Store.s.lock; al(intent)
         setContent {
             CbTheme {
@@ -81,6 +81,7 @@ class MainActivity : FragmentActivity() {
     private fun al(i: Intent?) { when (i?.action) {
         "DINLE" -> { val m = Dersler.gunun(); Speak.say(this, m.en, "en"); Ui.tab = 0; Ui.alt = null }
         "KELIME" -> { Ui.tab = 2; Ui.alt = null }
+        "AYAR" -> Ui.alt = "ayar"
         "MERCEK" -> { Ui.tab = 1; Ui.alt = null; if (!OverlayService.running) startBubble(this) }
     }; i?.action = null }
 
