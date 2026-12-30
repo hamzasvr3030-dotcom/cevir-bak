@@ -20,16 +20,16 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** Gece tasarımı: kömür zemin, tek soluk mor. Ink yazı, Green vurgu rengidir. */
+/** Taş tasarımı: gri zemin, açık karolar, koyu panel. Ink yazı, Green vurgu rengidir. */
 object C {
-    val Bg = Color(0xFF121416); val Surface = Color(0xFF1D2023); val Surface2 = Color(0xFF24282B); val Line = Color(0xFF2C3034); val Bos = Color(0xFF3A3F43)
-    val Ink = Color(0xFFE6E8E9); val Muted = Color(0xFF9BA1A5); val Soluk = Color(0xFF868C91)
-    val Green = Color(0xFFBBA9CF); val Teal = Green; val Secili = Color(0xFF2E2A36)
-    val Red = Color(0xFFE08A80); val Amber = Color(0xFFD69A83); val OnAccent = Color(0xFF121416); val Yanlis = Color(0xFF3A2B27)
+    val Bg = Color(0xFFD9DDDE); val Surface = Color(0xFFEFF1F1); val Surface2 = Color(0xFFE1E6E7); val Line = Color(0xFFCFD6D8); val Bos = Color(0xFFBAC3C6)
+    val Ink = Color(0xFF1E2326); val Muted = Color(0xFF50585C); val Soluk = Color(0xFF5D666B)
+    val Green = Color(0xFF2A3034); val Teal = Green; val Secili = Color(0xFFCBD2D5)
+    val Red = Color(0xFFA3392C); val Amber = Color(0xFF9A4F38); val OnAccent = Color(0xFFF1F3F3); val Panel = Color(0xFF2A3034); val PanelSoluk = Color(0xFFB4BCC0); val Yanlis = Color(0xFFE3CFCA)
 }
 
-// Hanken Grotesk (Latin). Çince, Japonca ve Korece için sistemin yazı tipine düşülür.
-val Inter = FontFamily(androidx.compose.ui.text.font.Font(R.font.hanken_light, FontWeight.Light), androidx.compose.ui.text.font.Font(R.font.hanken_regular, FontWeight.Normal), androidx.compose.ui.text.font.Font(R.font.hanken_medium, FontWeight.Medium), androidx.compose.ui.text.font.Font(R.font.hanken_semibold, FontWeight.SemiBold), androidx.compose.ui.text.font.Font(R.font.hanken_bold, FontWeight.Bold))
+// Onest (Latin). Çince, Japonca ve Korece için sistemin yazı tipine düşülür.
+val Inter = FontFamily(androidx.compose.ui.text.font.Font(R.font.onest_regular, FontWeight.Normal), androidx.compose.ui.text.font.Font(R.font.onest_medium, FontWeight.Medium), androidx.compose.ui.text.font.Font(R.font.onest_semibold, FontWeight.SemiBold), androidx.compose.ui.text.font.Font(R.font.onest_bold, FontWeight.Bold))
 val InterDisplay = Inter
 
 @Composable
@@ -40,7 +40,7 @@ fun CbTheme(content: @Composable () -> Unit) {
         titleLarge = t.titleLarge.copy(fontFamily = InterDisplay), titleMedium = t.titleMedium.copy(fontFamily = Inter), titleSmall = t.titleSmall.copy(fontFamily = Inter),
         bodyLarge = t.bodyLarge.copy(fontFamily = Inter), bodyMedium = t.bodyMedium.copy(fontFamily = Inter), bodySmall = t.bodySmall.copy(fontFamily = Inter),
         labelLarge = t.labelLarge.copy(fontFamily = Inter), labelMedium = t.labelMedium.copy(fontFamily = Inter), labelSmall = t.labelSmall.copy(fontFamily = Inter)) }
-    MaterialTheme(colorScheme = darkColorScheme(primary = C.Green, onPrimary = C.OnAccent, secondary = C.Teal, onSecondary = C.OnAccent, background = C.Bg, surface = C.Surface,
+    MaterialTheme(colorScheme = lightColorScheme(primary = C.Green, onPrimary = C.OnAccent, secondary = C.Teal, onSecondary = C.OnAccent, background = C.Bg, surface = C.Surface,
         surfaceVariant = C.Surface2, onSurface = C.Ink, onBackground = C.Ink, onSurfaceVariant = C.Muted, outline = C.Line, error = C.Red,
         surfaceContainer = C.Surface, surfaceContainerHigh = C.Surface2, surfaceContainerHighest = C.Surface2, surfaceContainerLow = C.Surface, surfaceContainerLowest = C.Bg), typography = t) {
         CompositionLocalProvider(LocalContentColor provides C.Ink, LocalTextStyle provides TextStyle(fontFamily = Inter), content = content)
@@ -53,7 +53,7 @@ fun Cap(text: String, color: Color = C.Muted, modifier: Modifier = Modifier) =
 
 @Composable
 fun Panel(modifier: Modifier = Modifier, pad: Dp = 16.dp, accent: Color? = null, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
-    Column(modifier.clip(RoundedCornerShape(18.dp)).background(C.Surface).let { if (onClick != null) it.clickable(onClick = onClick) else it }.padding(pad), content = content)
+    Column(modifier.clip(RoundedCornerShape(20.dp)).background(C.Surface).let { if (onClick != null) it.clickable(onClick = onClick) else it }.padding(pad), content = content)
 }
 
 @Composable

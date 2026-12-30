@@ -1,5 +1,5 @@
-Yeni koyu tasarım
+Yeni gri tasarım
 
-- Ana ekranda büyük günün kelimesi, altında bugün yapılacaklar ve ekranı çevir düğmesi
-- Tüm ekranlar koyu ve sakin: tek vurgu rengi
-- Widget'lar ve kilit ekranı kelimesi de koyu
+- Günün kelimesi koyu panelde, işler karolarda
+- Mercek koyu, içindeki çeviri açık yazıyla
+- Alt menü, kilit ekranı sorusu ve widget'lar da gri

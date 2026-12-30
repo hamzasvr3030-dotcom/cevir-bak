@@ -131,12 +131,12 @@ class KilitServisi : Service() {
 @android.annotation.SuppressLint("ViewConstructor")
 class KilitKarti(c: Context, s: KilitKelime.Soru, cevap: (Boolean) -> Unit, kapat: () -> Unit) : LinearLayout(c) {
     init { val k = resources.displayMetrics.density; fun d(x: Int) = (x * k).toInt()
- val f = runCatching { ResourcesCompat.getFont(c, R.font.hanken_medium) }.getOrNull(); val kalin = android.graphics.Typeface.create(f, android.graphics.Typeface.BOLD)
+ val f = runCatching { ResourcesCompat.getFont(c, R.font.onest_medium) }.getOrNull(); val kalin = android.graphics.Typeface.create(f, android.graphics.Typeface.BOLD)
         fun zemin(r: Int, y: Int) = GradientDrawable().apply { setColor(r); cornerRadius = y * k }
         fun yazi(t: String, b: Float, r: Int, kl: Boolean = true) = TextView(c).apply { text = t; textSize = b; setTextColor(r); typeface = if (kl) kalin else f; gravity = Gravity.CENTER }
-        val ink = 0xFFE6E8E9.toInt(); val koyu = 0xFF121416.toInt(); orientation = VERTICAL; setPadding(d(12), d(8), d(12), d(28)); val ic = LinearLayout(c).apply { orientation = VERTICAL; background = zemin(0xFF1D2023.toInt(), 24); setPadding(d(22), d(16), d(22), d(22)); elevation = 12 * k }; addView(ic, LayoutParams(-1, -2))
+        val ink = 0xFF1E2326.toInt(); val koyu = 0xFFF1F3F3.toInt(); orientation = VERTICAL; setPadding(d(12), d(8), d(12), d(28)); val ic = LinearLayout(c).apply { orientation = VERTICAL; background = zemin(0xFFEFF1F1.toInt(), 24); setPadding(d(22), d(16), d(22), d(22)); elevation = 12 * k }; addView(ic, LayoutParams(-1, -2))
         val ust = LinearLayout(c).apply { gravity = Gravity.CENTER_VERTICAL }; ust.addView(yazi("Bu ne demek?", 16f, ink, false), LayoutParams(0, -2, 1f)); (ust.getChildAt(0) as TextView).gravity = Gravity.START; ust.addView(yazi("Geç", 17f, ink).apply { minHeight = d(48); setPadding(d(16), 0, d(4), 0); setOnClickListener { kapat() } }); ic.addView(ust)
         ic.addView(yazi(s.w.word, if (s.w.word.length > 13) 32f else 44f, ink), LayoutParams(-1, -2).apply { bottomMargin = d(14) })
-        val l = s.sik.map { yazi(it, 19f, ink).apply { background = zemin(0xFF2C3034.toInt(), 27); minHeight = d(54); setPadding(d(14), d(6), d(14), d(6)) } }; var bitti = false
-        l.forEachIndexed { i, t -> t.setOnClickListener { if (bitti) return@setOnClickListener; bitti = true; val dg = i == s.dogru; t.background = zemin(if (dg) 0xFFBBA9CF.toInt() else 0xFF5A3C34.toInt(), 27); if (dg) t.setTextColor(koyu) else { l[s.dogru].background = zemin(0xFFBBA9CF.toInt(), 27); l[s.dogru].setTextColor(koyu) }; cevap(dg); postDelayed({ kapat() }, if (dg) 700 else 2200) }; ic.addView(t, LayoutParams(-1, -2).apply { topMargin = d(8) }) } }
+        val l = s.sik.map { yazi(it, 19f, ink).apply { background = zemin(0xFFD9DDDE.toInt(), 18); minHeight = d(54); setPadding(d(14), d(6), d(14), d(6)) } }; var bitti = false
+        l.forEachIndexed { i, t -> t.setOnClickListener { if (bitti) return@setOnClickListener; bitti = true; val dg = i == s.dogru; t.background = zemin(if (dg) 0xFF2A3034.toInt() else 0xFFE3CFCA.toInt(), 18); if (dg) t.setTextColor(koyu) else { l[s.dogru].background = zemin(0xFF2A3034.toInt(), 18); l[s.dogru].setTextColor(koyu) }; cevap(dg); postDelayed({ kapat() }, if (dg) 700 else 2200) }; ic.addView(t, LayoutParams(-1, -2).apply { topMargin = d(8) }) } }
 }

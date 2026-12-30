@@ -36,7 +36,7 @@ object Hatirlat {
     class Alici : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) { Store.init(c); Dersler.init(c)
         if (i.action == "GUN" && Store.s.hatirlat && Store.today() !in Store.data.quizDays) { val n = dueWords().size; val m = Dersler.gunun()
             val p = PendingIntent.getActivity(c, 32, Intent(c, MainActivity::class.java).setAction("KELIME").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE)
-            runCatching { c.getSystemService(NotificationManager::class.java).notify(33, NotificationCompat.Builder(c, Notif.CLIP).setSmallIcon(R.drawable.ic_notif).setContentTitle(if (n > 0) "$n kelime bekliyor" else "Bugünün kelimesi: ${m.en}").setContentText(if (n > 0) "Birkaç dakikada biter." else m.tr).setColor(0xFFBBA9CF.toInt()).setContentIntent(p).setAutoCancel(true).build()) } }
+            runCatching { c.getSystemService(NotificationManager::class.java).notify(33, NotificationCompat.Builder(c, Notif.CLIP).setSmallIcon(R.drawable.ic_notif).setContentTitle(if (n > 0) "$n kelime bekliyor" else "Bugünün kelimesi: ${m.en}").setContentText(if (n > 0) "Birkaç dakikada biter." else m.tr).setColor(0xFF2A3034.toInt()).setContentIntent(p).setAutoCancel(true).build()) } }
         if (i.action != "GUN" && Store.s.kilit) KilitKelime.basla(c)
         kur(c) } }
 }

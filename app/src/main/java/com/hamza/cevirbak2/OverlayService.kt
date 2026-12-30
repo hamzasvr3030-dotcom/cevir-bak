@@ -158,7 +158,7 @@ class OverlayService : LifecycleService(), SavedStateRegistryOwner {
         val open = PendingIntent.getActivity(this, 4, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE)
         return NotificationCompat.Builder(this, Notif.RUN).setSmallIcon(R.drawable.ic_notif).setContentTitle("Dilmaç hazır")
             .setContentText("Baloncuğa dokun · ${langName(Store.s.from)} → ${langName(Store.s.to)}").setOngoing(true).setSilent(true).setContentIntent(open)
-            .addAction(0, "Tüm ekran", full).addAction(0, "Durdur", stop).setColor(0xFFBBA9CF.toInt()).build()
+            .addAction(0, "Tüm ekran", full).addAction(0, "Durdur", stop).setColor(0xFF2A3034.toInt()).build()
     }
 
     // ============================ Ekran alma ============================
@@ -421,11 +421,11 @@ class OverlayService : LifecycleService(), SavedStateRegistryOwner {
             if (a != null && e != null) {
                 val l = minOf(a.x, e.x); val t = minOf(a.y, e.y)
                 Box(Modifier.offset { IntOffset(l.toInt(), t.toInt()) }.size(with(density) { abs(e.x - a.x).toDp() }, with(density) { abs(e.y - a.y).toDp() })
-                    .background(C.Green.copy(alpha = 0.10f)).border(2.dp, C.Green, RoundedCornerShape(6.dp)))
+                    .background(Color.White.copy(alpha = 0.12f)).border(2.dp, Color.White, RoundedCornerShape(6.dp)))
             }
             Column(Modifier.align(Alignment.TopCenter).padding(top = 64.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(if (mode == Mode.AUTO) "Otomatik çevrilecek alanı çiz" else "Çevrilecek alanı çiz", color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 16.sp,
-                    modifier = Modifier.clip(CircleShape).background(C.Surface.copy(alpha = 0.92f)).padding(horizontal = 16.dp, vertical = 9.dp))
+                    modifier = Modifier.clip(CircleShape).background(C.Panel.copy(alpha = 0.95f)).padding(horizontal = 16.dp, vertical = 9.dp))
                 Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     val last = Store.data.regions[fg ?: "_"]
                     if (last != null) MiniBtn("Son alan") { translateNow(Rect(last.l, last.t, last.r, last.b), mode == Mode.MANGA, auto = mode == Mode.AUTO) }
