@@ -105,7 +105,7 @@ fun ConversationScreen(onClose: () -> Unit) {
                     val small = if (t.side == side) t.translated else t.said
                     val own = t.side == side
                     Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalAlignment = if (own) Alignment.End else Alignment.Start) {
-                        Column(Modifier.widthIn(max = 300.dp).clip(RoundedCornerShape(16.dp)).background(if (own) accent.copy(alpha = 0.18f) else C.Surface2)
+                        Column(Modifier.widthIn(max = 300.dp).clip(RoundedCornerShape(22.dp)).background(if (own) accent.copy(alpha = 0.18f) else C.Surface2)
                             .clickable { Speak.say(ctx, big, langs[side]) }.padding(12.dp)) {
                             Text(big, fontSize = 18.sp, color = if (t.failed && !own) C.Muted else C.Ink)
                             Text(small, fontSize = 12.sp, color = C.Muted, modifier = Modifier.padding(top = 2.dp))
@@ -122,7 +122,7 @@ fun ConversationScreen(onClose: () -> Unit) {
         }
     }
 
-    Column(Modifier.fillMaxSize().background(C.Bg).systemBarsPadding()) {
+    Column(Modifier.fillMaxSize().zemin().systemBarsPadding()) {
         Half(1, Modifier.weight(1f).then(if (faceToFace) Modifier.rotate(180f) else Modifier))
         Row(Modifier.fillMaxWidth().background(C.Surface).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onClose) { Icon(Icons.Rounded.Close, "Kapat") }

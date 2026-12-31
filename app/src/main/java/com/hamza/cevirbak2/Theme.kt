@@ -20,17 +20,17 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** Taş tasarımı: gri zemin, açık karolar, koyu panel. Ink yazı, Green vurgu rengidir. */
+/** Işıklı lens tasarımı: koyu turkuaz zemin, çeviri nane rengi kartta parlar. Ink yazı, Green vurgu rengidir. */
 object C {
-    val Bg = Color(0xFFD9DDDE); val Surface = Color(0xFFEFF1F1); val Surface2 = Color(0xFFE1E6E7); val Line = Color(0xFFCFD6D8); val Bos = Color(0xFFBAC3C6)
-    val Ink = Color(0xFF1E2326); val Muted = Color(0xFF50585C); val Soluk = Color(0xFF5D666B)
-    val Green = Color(0xFF2A3034); val Teal = Green; val Secili = Color(0xFFCBD2D5)
-    val Red = Color(0xFFA3392C); val Amber = Color(0xFF9A4F38); val OnAccent = Color(0xFFF1F3F3); val Panel = Color(0xFF2A3034); val PanelSoluk = Color(0xFFB4BCC0); val Yanlis = Color(0xFFE3CFCA)
+    val Bg = Color(0xFF050B0C); val Surface = Color(0xFF143534); val Surface2 = Color(0xFF1E4C4A); val Line = Color(0xFF28504E); val Bos = Color(0xFF2F5553)
+    val Ink = Color(0xFFF4FAF9); val Muted = Color(0xFF9DB2B1); val Soluk = Color(0xFF8FA5A4)
+    val Green = Color(0xFF6FE0D0); val Teal = Green; val Secili = Color(0xFF1F5F59)
+    val Red = Color(0xFFF2A598); val Amber = Color(0xFFC9FBF2); val OnAccent = Color(0xFF04211D); val Panel = Color(0xFF143534); val Yanlis = Color(0xFF6B3D38)
 }
 
-// Onest (Latin). Çince, Japonca ve Korece için sistemin yazı tipine düşülür.
-val Inter = FontFamily(androidx.compose.ui.text.font.Font(R.font.onest_regular, FontWeight.Normal), androidx.compose.ui.text.font.Font(R.font.onest_medium, FontWeight.Medium), androidx.compose.ui.text.font.Font(R.font.onest_semibold, FontWeight.SemiBold), androidx.compose.ui.text.font.Font(R.font.onest_bold, FontWeight.Bold))
-val InterDisplay = Inter
+// Bricolage Grotesque başlıklarda, Albert Sans metinde. Çince, Japonca ve Korece için sistemin yazı tipine düşülür.
+val Inter = FontFamily(androidx.compose.ui.text.font.Font(R.font.albert_regular, FontWeight.Normal), androidx.compose.ui.text.font.Font(R.font.albert_medium, FontWeight.Medium), androidx.compose.ui.text.font.Font(R.font.albert_semibold, FontWeight.SemiBold), androidx.compose.ui.text.font.Font(R.font.albert_bold, FontWeight.Bold))
+val InterDisplay = FontFamily(androidx.compose.ui.text.font.Font(R.font.bricolage_regular, FontWeight.Normal), androidx.compose.ui.text.font.Font(R.font.bricolage_medium, FontWeight.Medium), androidx.compose.ui.text.font.Font(R.font.bricolage_semibold, FontWeight.SemiBold), androidx.compose.ui.text.font.Font(R.font.bricolage_bold, FontWeight.Bold))
 
 @Composable
 fun CbTheme(content: @Composable () -> Unit) {
@@ -40,7 +40,7 @@ fun CbTheme(content: @Composable () -> Unit) {
         titleLarge = t.titleLarge.copy(fontFamily = InterDisplay), titleMedium = t.titleMedium.copy(fontFamily = Inter), titleSmall = t.titleSmall.copy(fontFamily = Inter),
         bodyLarge = t.bodyLarge.copy(fontFamily = Inter), bodyMedium = t.bodyMedium.copy(fontFamily = Inter), bodySmall = t.bodySmall.copy(fontFamily = Inter),
         labelLarge = t.labelLarge.copy(fontFamily = Inter), labelMedium = t.labelMedium.copy(fontFamily = Inter), labelSmall = t.labelSmall.copy(fontFamily = Inter)) }
-    MaterialTheme(colorScheme = lightColorScheme(primary = C.Green, onPrimary = C.OnAccent, secondary = C.Teal, onSecondary = C.OnAccent, background = C.Bg, surface = C.Surface,
+    MaterialTheme(colorScheme = darkColorScheme(primary = C.Green, onPrimary = C.OnAccent, secondary = C.Teal, onSecondary = C.OnAccent, background = C.Bg, surface = C.Surface,
         surfaceVariant = C.Surface2, onSurface = C.Ink, onBackground = C.Ink, onSurfaceVariant = C.Muted, outline = C.Line, error = C.Red,
         surfaceContainer = C.Surface, surfaceContainerHigh = C.Surface2, surfaceContainerHighest = C.Surface2, surfaceContainerLow = C.Surface, surfaceContainerLowest = C.Bg), typography = t) {
         CompositionLocalProvider(LocalContentColor provides C.Ink, LocalTextStyle provides TextStyle(fontFamily = Inter), content = content)
@@ -53,7 +53,7 @@ fun Cap(text: String, color: Color = C.Muted, modifier: Modifier = Modifier) =
 
 @Composable
 fun Panel(modifier: Modifier = Modifier, pad: Dp = 16.dp, accent: Color? = null, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
-    Column(modifier.clip(RoundedCornerShape(20.dp)).background(C.Surface).let { if (onClick != null) it.clickable(onClick = onClick) else it }.padding(pad), content = content)
+    Column(modifier.cam(RoundedCornerShape(28.dp)).let { if (onClick != null) it.clickable(onClick = onClick) else it }.padding(pad), content = content)
 }
 
 @Composable
@@ -65,7 +65,7 @@ fun Pill(text: String, selected: Boolean, color: Color = C.Green, modifier: Modi
 @Composable
 fun Row2(icon: ImageVector, title: String, sub: String? = null, color: Color = C.Green, trailing: @Composable (() -> Unit)? = null, onClick: (() -> Unit)? = null) {
     Row(Modifier.fillMaxWidth().let { if (onClick != null) it.clickable(onClick = onClick) else it }.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(36.dp).clip(RoundedCornerShape(11.dp)).background(C.Surface2), contentAlignment = Alignment.Center) { Icon(icon, null, tint = if (color == C.Red) color else C.Muted, modifier = Modifier.size(20.dp)) }
+        Box(Modifier.size(40.dp).clip(CircleShape).background(C.Surface2), contentAlignment = Alignment.Center) { Icon(icon, null, tint = if (color == C.Red) color else C.Green, modifier = Modifier.size(20.dp)) }
         Column(Modifier.padding(start = 12.dp, end = 10.dp).weight(1f)) { Text(title, fontWeight = FontWeight.Medium, fontSize = 15.sp); if (sub != null) Text(sub, color = C.Muted, fontSize = 13.sp) }
         trailing?.invoke()
     }
@@ -73,7 +73,7 @@ fun Row2(icon: ImageVector, title: String, sub: String? = null, color: Color = C
 
 @Composable
 fun Toggle2(icon: ImageVector, title: String, sub: String?, value: Boolean, color: Color = C.Green, onChange: (Boolean) -> Unit) =
-    Row2(icon, title, sub, color, { Switch(value, onChange, colors = SwitchDefaults.colors(checkedTrackColor = color, checkedThumbColor = Color.White)) }) { onChange(!value) }
+    Row2(icon, title, sub, color, { Switch(value, onChange, colors = SwitchDefaults.colors(checkedTrackColor = color, checkedThumbColor = C.OnAccent)) }) { onChange(!value) }
 
 /** 5 kademeli öğrenme seviyesi çubukları. */
 @Composable

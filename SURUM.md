@@ -1,5 +1,8 @@
-Yeni gri tasarım
+Yepyeni arayüz
 
-- Günün kelimesi koyu panelde, işler karolarda
-- Mercek koyu, içindeki çeviri açık yazıyla
-- Alt menü, kilit ekranı sorusu ve widget'lar da gri
+- Koyu turkuaz görünüm, günün kelimesi çizimi ve ses dalgasıyla
+- Ekran çevirisi: dokunduğun cümle parlayan kartta Türkçe açılır
+- Kelime tekrarı ışıklı kart destesiyle, düğmelerde sıradaki tekrar günü
+- Konuşma sahneleri puan halkalarıyla ayrı ekranda
+- Kelime defterinde son 7 gün ve öğrenme halkaları
+- Ortada mikrofon olan yeni alt menü, yeni logo ve üç widget

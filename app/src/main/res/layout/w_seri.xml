@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/ws" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/w_zemin" android:orientation="vertical" android:padding="16dp">
-<TextView android:id="@+id/ws_ust" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FF1E2326" android:textSize="17sp" android:maxLines="1" android:ellipsize="end" android:fontFamily="sans-serif-medium" android:text="Seri" />
-<TextView android:id="@+id/ws_gun" android:layout_width="match_parent" android:layout_height="0dp" android:textColor="#FF1E2326" android:textSize="36sp" android:maxLines="1" android:ellipsize="end" android:fontFamily="sans-serif-medium" android:layout_weight="1" android:gravity="center_vertical" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="14sp" android:autoSizeMaxTextSize="40sp" />
-<TextView android:id="@+id/ws_alt" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FF50585C" android:textSize="15sp" android:maxLines="1" android:ellipsize="end"  />
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/ws" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/w_zemin" android:padding="12dp">
+<ImageView android:id="@+id/ws_halka" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@null" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center" android:paddingStart="24dp" android:paddingEnd="24dp">
+<TextView android:id="@+id/ws_gun" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#F4FAF9" android:textSize="38sp" android:fontFamily="sans-serif-medium" android:includeFontPadding="false" android:maxLines="1" />
+<TextView android:id="@+id/ws_alt" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textColor="#B4CBC9" android:textSize="13sp" android:maxLines="2" />
 </LinearLayout>
+</FrameLayout>

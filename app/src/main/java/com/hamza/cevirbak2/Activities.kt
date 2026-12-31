@@ -316,11 +316,11 @@ fun CameraScreen(onClose: () -> Unit) {
         }
         Row(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
             IconButton(onClick = onClose, Modifier.clip(CircleShape).background(C.Surface)) { Icon(Icons.Rounded.Close, "Kapat") }
-            Box(Modifier.size(74.dp).clip(CircleShape).background(C.Green).border(3.dp, C.OnAccent, CircleShape).clickable {
+            Box(Modifier.size(74.dp).clip(CircleShape).background(C.Green).border(3.dp, C.Ink, CircleShape).clickable {
                 if (live) { frozen = previewView?.bitmap; live = false } else { frozen = null; live = true }
             }, contentAlignment = Alignment.Center) { Icon(if (live) Icons.Rounded.PhotoCamera else Icons.Rounded.Videocam, if (live) "Dondur" else "Canlıya dön", tint = C.OnAccent, modifier = Modifier.size(32.dp)) }
             IconButton(onClick = { controller.enableTorch(controller.torchState.value != 1) }, Modifier.clip(CircleShape).background(C.Surface)) { Icon(Icons.Rounded.FlashlightOn, "Fener") }
-            IconButton(onClick = { asil = !asil }, Modifier.clip(CircleShape).background(if (asil) C.Green else C.Surface)) { Icon(Icons.Rounded.Translate, if (asil) "Çeviriyi göster" else "Aslını göster") }
+            IconButton(onClick = { asil = !asil }, Modifier.clip(CircleShape).background(if (asil) C.Green else C.Surface)) { Icon(Icons.Rounded.Translate, if (asil) "Çeviriyi göster" else "Aslını göster", tint = if (asil) C.OnAccent else C.Ink) }
         }
     }
     tapped?.let { b -> ResultSheet(b.text, "Kamera") { tapped = null } }

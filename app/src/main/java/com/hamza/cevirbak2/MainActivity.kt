@@ -39,6 +39,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -56,13 +57,13 @@ class MainActivity : FragmentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge(SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT), SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT))
+        enableEdgeToEdge(SystemBarStyle.dark(android.graphics.Color.TRANSPARENT), SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
         Store.init(this); if (Store.s.kilit) KilitKelime.basla(this)
         locked = Store.s.lock; al(intent)
         setContent {
             CbTheme {
                 Box(Modifier.fillMaxSize().background(C.Bg)) {
-                    if (locked) LockScreen { authenticate() } else Kok()
+                    if (locked) Box(Modifier.fillMaxSize().zemin()) { LockScreen { authenticate() } } else Kok()
                     var upd by remember { mutableStateOf<Updater.Rel?>(null) }
                     LaunchedEffect(Unit) {
                         val p = getSharedPreferences("upd", MODE_PRIVATE)
@@ -120,7 +121,7 @@ fun HomeScreen() {
         Spacer(Modifier.height(14.dp))
         // dil çifti: tek dokunuşla yer değiştirir
         var langPick by remember { mutableStateOf<String?>(null) }
-        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(C.Surface).padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().cam(RoundedCornerShape(28.dp)).padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).clickable { langPick = "from" }.padding(12.dp)) { Cap("Kaynak"); Text(if (s.from == "auto") "Otomatik algıla" else langName(s.from), fontWeight = FontWeight.SemiBold, fontSize = 17.sp) }
             Box(Modifier.size(42.dp).clip(CircleShape).background(C.Surface2).clickable { if (s.from != "auto") Store.settings { it.copy(from = it.to, to = it.from) } else Toast.makeText(ctx, "Kaynak otomatikken yer değiştirilemez", Toast.LENGTH_SHORT).show() }, contentAlignment = Alignment.Center) {
                 Icon(Icons.Rounded.SwapHoriz, "Yer değiştir", tint = C.Green)
@@ -160,7 +161,7 @@ fun Orb(on: Boolean, onClick: () -> Unit) {
     val t = rememberInfiniteTransition(label = "orb")
     val pulse by t.animateFloat(0.92f, 1.06f, infiniteRepeatable(tween(1800, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "p")
     Box(Modifier.size(200.dp), contentAlignment = Alignment.Center) {
-        Box(Modifier.size(140.dp).clip(CircleShape).background(if (on) C.Surface2 else C.Green).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(140.dp).clip(CircleShape).background(if (on) SolidColor(C.Surface2) else Nane).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(if (on) "Durdur" else "Başlat", color = if (on) C.Ink else C.OnAccent, fontWeight = FontWeight.SemiBold, fontSize = 22.sp, fontFamily = InterDisplay)
                 Text(if (on) "baloncuk açık" else "baloncuğu aç", color = (if (on) C.Ink else C.OnAccent).copy(alpha = 0.75f), fontSize = 12.sp)
@@ -171,14 +172,14 @@ fun Orb(on: Boolean, onClick: () -> Unit) {
 
 @Composable
 fun Source(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, modifier: Modifier, onClick: () -> Unit) {
-    Column(modifier.clip(RoundedCornerShape(18.dp)).background(C.Surface).clickable(onClick = onClick).padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(modifier.cam(RoundedCornerShape(26.dp)).clickable(onClick = onClick).padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Icon(icon, null, tint = C.Teal); Text(label, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
     }
 }
 
 @Composable
 fun HistoryRow(t: Tr, onLong: (() -> Unit)? = null, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(RoundedCornerShape(16.dp)).background(C.Surface).combinedClickable(onLongClick = onLong, onClick = onClick).padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp).cam(RoundedCornerShape(24.dp), golge = 3.dp).combinedClickable(onLongClick = onLong, onClick = onClick).padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(t.from.uppercase().take(2), color = C.Green, fontWeight = FontWeight.Bold, fontSize = 12.sp, modifier = Modifier.width(30.dp))
         Column(Modifier.weight(1f)) {
             Text(t.src.replace('\n', ' '), color = C.Muted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -248,7 +249,7 @@ fun SettingsScreen() {
                 Row2(Icons.Rounded.Apps, "${p.emoji} ${p.label}", if (p.off) "Çeviri kapalı · ekran alınmaz" else "${if (p.from == "auto") "Otomatik" else p.from.uppercase()} → ${p.to.uppercase()} · ${p.mode.label} · ${p.engine.label.substringBefore(" ·")}", if (p.off) C.Red else C.Teal) { profileEdit = p }
             }
             Row2(Icons.Rounded.AccountBalance, "🏦 Banka ve şifre uygulamaları", "Çeviri kapalı · baloncuk gizlenir, ekran alınmaz (${s.sensitive.size})", C.Red,
-                { Switch(s.protect, { v -> Store.settings { it.copy(protect = v) } }, colors = SwitchDefaults.colors(checkedTrackColor = C.Red, checkedThumbColor = Color.White)) }) { sensDlg = true }
+                { Switch(s.protect, { v -> Store.settings { it.copy(protect = v) } }, colors = SwitchDefaults.colors(checkedTrackColor = C.Red, checkedThumbColor = C.OnAccent)) }) { sensDlg = true }
         }
 
         Cap("Çeviri motoru", modifier = Modifier.padding(top = 22.dp, bottom = 8.dp))
